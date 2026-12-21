@@ -50,13 +50,23 @@ body.vio .si-no-vio{display:none!important}
 .logos p{color:var(--mut);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
 .logos .cinta{overflow:hidden;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .logos .pista{display:flex;width:max-content;animation:cinta 60s linear infinite}
+.logos.grande .pista img{height:300px}
 .logos .pista img{height:150px;width:auto;display:block;flex:none}
+.paises{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0 0 16px}
+.paises span{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font:600 14px Inter}
+.paises i{font-style:normal;font-size:22px;line-height:1}
 @keyframes cinta{to{transform:translateX(-50%)}}
+.logos .cinta+.cinta{margin-top:10px}
+.logos .pista{gap:10px}
+.logos .pista span{flex:none;white-space:nowrap;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px Inter}
+.logos.grande .pista span{font-size:17px;padding:14px 22px}
+.logos .pista.inv{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){.logos .pista{animation:none}}
 .testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:30px}
 .testi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .testi q{font-family:"Space Grotesk";font-size:19px;line-height:1.35;color:var(--ink)}
 .testi .quien{color:var(--mut);font-size:14px}.testi .quien b{color:var(--g);display:block;font-size:15px}
+.testi .num{font:700 32px "Space Grotesk";white-space:nowrap;color:var(--g);line-height:1}
 .testi button{align-self:flex-start;background:transparent;border:1px solid var(--g);color:var(--g);border-radius:999px;padding:8px 16px;font:600 14px Inter;cursor:pointer}
 .testi button.anda{background:var(--g);color:#08140a}
 /* todo lo de abajo del video se carga recién al verlo */
@@ -347,8 +357,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · pago único</span></a>
     <div class="trust"><span>7 días sin preguntas</span><span>30 reels en 30 días o te devolvemos el dinero</span></div>
   </div>
-  <div class="logos"><p>Más de 200 empresas en Latinoamérica ya trabajan con Henko</p>
-    <div class="cinta"><div class="pista"><img src="img/logos-clientes.webp" alt="Logos de empresas clientes de Henko"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"></div></div>
+  <div class="logos"><p>Más de 200 empresas en Latinoamérica ya trabajan con Henko</p><div class="paises"><span><i>🇦🇷</i>Argentina</span><span><i>🇲🇽</i>México</span><span><i>🇨🇱</i>Chile</span><span><i>🇨🇴</i>Colombia</span><span><i>🇺🇾</i>Uruguay</span><span><i>🇵🇪</i>Perú</span><span><i>🇪🇨</i>Ecuador</span></div><div class="cinta"><div class="pista"><span>Sanner Equipamientos</span><span>Lubrifilm</span><span>Si Piedras</span><span>Tigrex</span><span>Mobility Solutions</span><span>Megale Automotores</span><span>Gomería Benítez</span><span>Odonto de la Torre</span><span>Imed</span><span>Huevo Rico</span><span>Mi Abuela Pepita</span><span>Cambren</span><span>Ricser</span><span>Bext Machinery</span><span>Xango Autos</span><span>Osorio Motors</span><span>Security Store</span><span>Gordotech</span><span>Metfy</span><span>Kingtex</span><span>UDG</span><span>Cabana Cars</span><span>Pronto Impresiones</span><span>InSaCor</span><span>Rapi-Cord</span><span>El Molino</span><span>Mundo Pel</span><span>Alfajores Titito</span><span>Sanner Equipamientos</span><span>Lubrifilm</span><span>Si Piedras</span><span>Tigrex</span><span>Mobility Solutions</span><span>Megale Automotores</span><span>Gomería Benítez</span><span>Odonto de la Torre</span><span>Imed</span><span>Huevo Rico</span><span>Mi Abuela Pepita</span><span>Cambren</span><span>Ricser</span><span>Bext Machinery</span><span>Xango Autos</span><span>Osorio Motors</span><span>Security Store</span><span>Gordotech</span><span>Metfy</span><span>Kingtex</span><span>UDG</span><span>Cabana Cars</span><span>Pronto Impresiones</span><span>InSaCor</span><span>Rapi-Cord</span><span>El Molino</span><span>Mundo Pel</span><span>Alfajores Titito</span></div></div><div class="cinta"><div class="pista inv"><span>Las Decoud Inmobiliaria</span><span>Bahía Blanca Viviendas</span><span>Pizo Inmobiliaria</span><span>GoHome</span><span>Apple Zone</span><span>Next Level</span><span>Chryso Joyería</span><span>Club Mote</span><span>Técnico Cerca</span><span>Overall</span><span>Isopanel</span><span>Altaterra</span><span>Necotec</span><span>Touche Import</span><span>Tienda Juliana</span><span>Camponuevo</span><span>Insumax</span><span>Spillers</span><span>Serebrenik</span><span>María Telas</span><span>Plant Ins</span><span>Reina Sillones</span><span>Universo Cosmiátrico</span><span>Estética Dr. Gulli</span><span>Diotecno</span><span>Luv Dermoestética</span><span>RC Plenitud Seguros</span><span>Brandshop</span><span>Las Decoud Inmobiliaria</span><span>Bahía Blanca Viviendas</span><span>Pizo Inmobiliaria</span><span>GoHome</span><span>Apple Zone</span><span>Next Level</span><span>Chryso Joyería</span><span>Club Mote</span><span>Técnico Cerca</span><span>Overall</span><span>Isopanel</span><span>Altaterra</span><span>Necotec</span><span>Touche Import</span><span>Tienda Juliana</span><span>Camponuevo</span><span>Insumax</span><span>Spillers</span><span>Serebrenik</span><span>María Telas</span><span>Plant Ins</span><span>Reina Sillones</span><span>Universo Cosmiátrico</span><span>Estética Dr. Gulli</span><span>Diotecno</span><span>Luv Dermoestética</span><span>RC Plenitud Seguros</span><span>Brandshop</span></div></div>
   </div>
 </div></section>
 
@@ -362,6 +371,23 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <div class="testi"><q>Me voló la cabeza esto. Le pasé el contacto a varios.</q><div class="quien"><b>Lubrifilm Group</b>Lubricantes, Argentina</div><button type="button" data-audio="media/testimonios/lubrifilm.m4a">▶ Escúchalo</button></div>
     <div class="testi"><q>10 puntos, me sirvió mucho todo esto que hablamos.</q><div class="quien"><b>Ignacio Tortul</b>Sanner equipamientos</div><button type="button" data-audio="media/testimonios/tortul.m4a">▶ Escúchalo</button></div>
   </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Casos de éxito: revendedores que ya venden Henko</h2>
+  <p class="c" style="color:var(--mut)">Lo que facturó cada uno vendiendo implementaciones de Henko, según nuestra planilla de ventas.</p>
+  <div class="testis" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))">
+    <div class="testi"><div class="num">+USD 62.000</div><div class="quien"><b>Lucas Ostrovsky</b>36 clientes cerrados, 13 de ellos en un solo mes (USD 23.600) · concesionarias, odontología, educación</div></div>
+    <div class="testi"><div class="num">+USD 43.000</div><div class="quien"><b>Santiago Firpo</b>43 clientes cerrados con su closer · joyería, construcción, inmobiliarias, e-commerce</div></div>
+    <div class="testi"><div class="num">+USD 32.000</div><div class="quien"><b>Joel Block</b>32 clientes cerrados · celulares, loteos, computación, energía solar</div></div>
+    <div class="testi"><div class="num">+USD 24.000</div><div class="quien"><b>Martín Vecchi</b>24 clientes cerrados · salud, estética, e-commerce</div></div>
+  </div>
+  <p class="c" style="color:var(--mut);font-size:13px;margin-top:14px">Ventas de implementación, sin contar las mensualidades. Cuando falta el monto en la planilla, usamos el ticket promedio de USD 1.000.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Empresas que ya confiaron en Henko</h2>
+  <p class="c" style="color:var(--mut)">Más de 200 empresas en Latinoamérica: distribuidoras, concesionarias, clínicas, inmobiliarias, tiendas de tecnología y e-commerce.</p>
+  <div class="paises" style="justify-content:flex-start;margin-top:18px"><span><i>🇦🇷</i>Argentina</span><span><i>🇲🇽</i>México</span><span><i>🇨🇱</i>Chile</span><span><i>🇨🇴</i>Colombia</span><span><i>🇺🇾</i>Uruguay</span><span><i>🇵🇪</i>Perú</span><span><i>🇪🇨</i>Ecuador</span></div>
+  <div class="logos grande"><div class="cinta"><div class="pista"><span>Sanner Equipamientos</span><span>Lubrifilm</span><span>Si Piedras</span><span>Tigrex</span><span>Mobility Solutions</span><span>Megale Automotores</span><span>Gomería Benítez</span><span>Odonto de la Torre</span><span>Imed</span><span>Huevo Rico</span><span>Mi Abuela Pepita</span><span>Cambren</span><span>Ricser</span><span>Bext Machinery</span><span>Xango Autos</span><span>Osorio Motors</span><span>Security Store</span><span>Gordotech</span><span>Metfy</span><span>Kingtex</span><span>UDG</span><span>Cabana Cars</span><span>Pronto Impresiones</span><span>InSaCor</span><span>Rapi-Cord</span><span>El Molino</span><span>Mundo Pel</span><span>Alfajores Titito</span><span>Sanner Equipamientos</span><span>Lubrifilm</span><span>Si Piedras</span><span>Tigrex</span><span>Mobility Solutions</span><span>Megale Automotores</span><span>Gomería Benítez</span><span>Odonto de la Torre</span><span>Imed</span><span>Huevo Rico</span><span>Mi Abuela Pepita</span><span>Cambren</span><span>Ricser</span><span>Bext Machinery</span><span>Xango Autos</span><span>Osorio Motors</span><span>Security Store</span><span>Gordotech</span><span>Metfy</span><span>Kingtex</span><span>UDG</span><span>Cabana Cars</span><span>Pronto Impresiones</span><span>InSaCor</span><span>Rapi-Cord</span><span>El Molino</span><span>Mundo Pel</span><span>Alfajores Titito</span></div></div><div class="cinta"><div class="pista inv"><span>Las Decoud Inmobiliaria</span><span>Bahía Blanca Viviendas</span><span>Pizo Inmobiliaria</span><span>GoHome</span><span>Apple Zone</span><span>Next Level</span><span>Chryso Joyería</span><span>Club Mote</span><span>Técnico Cerca</span><span>Overall</span><span>Isopanel</span><span>Altaterra</span><span>Necotec</span><span>Touche Import</span><span>Tienda Juliana</span><span>Camponuevo</span><span>Insumax</span><span>Spillers</span><span>Serebrenik</span><span>María Telas</span><span>Plant Ins</span><span>Reina Sillones</span><span>Universo Cosmiátrico</span><span>Estética Dr. Gulli</span><span>Diotecno</span><span>Luv Dermoestética</span><span>RC Plenitud Seguros</span><span>Brandshop</span><span>Las Decoud Inmobiliaria</span><span>Bahía Blanca Viviendas</span><span>Pizo Inmobiliaria</span><span>GoHome</span><span>Apple Zone</span><span>Next Level</span><span>Chryso Joyería</span><span>Club Mote</span><span>Técnico Cerca</span><span>Overall</span><span>Isopanel</span><span>Altaterra</span><span>Necotec</span><span>Touche Import</span><span>Tienda Juliana</span><span>Camponuevo</span><span>Insumax</span><span>Spillers</span><span>Serebrenik</span><span>María Telas</span><span>Plant Ins</span><span>Reina Sillones</span><span>Universo Cosmiátrico</span><span>Estética Dr. Gulli</span><span>Diotecno</span><span>Luv Dermoestética</span><span>RC Plenitud Seguros</span><span>Brandshop</span></div></div></div>
 </div></section>
 
 <section><div class="wrap">
