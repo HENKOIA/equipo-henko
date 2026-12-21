@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agencia IA 360 · Henko</title>
+<meta name="claude:search" content="Landing de venta de Agencia IA 360 de Henko: un equipo de agentes de inteligencia artificial para agencias de contenido. Arriba un video vertical; al terminarlo se abre la oferta con contador y pack extra. Después, panel 3D interactivo con robots, stack de agentes, bonos, garantía y preguntas frecuentes. Estilo oscuro tech con verde.">
+<meta name="description" content="Tu equipo de agentes que produce reels para cada cliente, instalado en tu Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<!-- META PIXEL: pegar aquí el código base del píxel (PageView + ViewContent). Pendiente: Seba crea el píxel. -->
+<style>
+:root{color-scheme:dark;--bg:#070B10;--bg2:#0D1520;--card:#101b28;--line:#1f2d3c;--ink:#EEF2F6;--mut:#A9B2BD;--g:#4CD137;--s:#C9CED6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+p{margin:0 0 14px;color:var(--mut)}b,strong{color:var(--ink)}
+a{color:var(--g)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:#070b10e6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+header.top img{height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:#061206;font-weight:800;text-decoration:none;border-radius:12px;padding:16px 26px;font-size:17px;min-height:48px;border:0;cursor:pointer;box-shadow:0 10px 30px #4cd13733;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.sm{padding:10px 16px;font-size:15px;min-height:44px}
+.tag{display:inline-block;color:var(--g);background:#4cd1371a;border:1px solid #4cd13744;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.note{font-size:13px;color:#7f8a96}
+/* hero */
+.hero{padding:40px 0 70px;border:0;background:radial-gradient(ellipse at 70% 20%,#14301f 0,transparent 55%),var(--bg)}
+.hero .head{max-width:820px;margin-bottom:28px}
+.hero .head p{font-size:18px}
+.panelbox{position:relative;border:1px solid #2a3d50;border-radius:22px;overflow:hidden;background:var(--bg2);height:min(78vh,720px);box-shadow:0 30px 80px #0009,0 0 0 1px #4cd13722}
+.panelbox iframe{width:100%;height:100%;border:0;display:block}
+.panelhint{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#0a121df0;border:1px solid #4cd13766;color:var(--ink);padding:9px 16px;border-radius:99px;font-size:14px;pointer-events:none;white-space:nowrap;animation:fade 6s 4s forwards}
+@keyframes fade{to{opacity:0}}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.cta-row .note{max-width:420px}
+/* video */
+.vsl{aspect-ratio:9/16;max-width:380px;margin:0 auto;border-radius:18px;border:1px dashed #36506a;background:linear-gradient(135deg,#0f1c2a,#0a1219);display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px}
+.vsl b{display:block;font-size:20px;margin-bottom:6px}
+.gnote{display:block;font-size:13px;color:#9fe39a;margin-top:8px}
+/* video primero: lo que lleva .si-vio aparece al terminar el video */
+body:not(.vio) .si-vio{display:none!important}
+body.vio .si-no-vio{display:none!important}
+.vbox{max-width:400px;margin:0 auto}
+.vbox .marco{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2a3d50;background:#000;aspect-ratio:9/16;box-shadow:0 30px 80px #0009,0 0 60px #4cd13722}
+.vbox video{width:100%;height:100%;display:block;object-fit:cover}
+.vplay{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#0000 45%,#000a);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 17px/1.2 Inter,system-ui,sans-serif}
+.vplay i{width:84px;height:84px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 0 0 10px #4cd13733}
+.vplay i::before{content:"";margin-left:6px;border-left:26px solid #041004;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.vplay:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.vplay.anda{opacity:0}.vplay.anda:focus-visible{opacity:1}
+.vbar{height:6px;border-radius:99px;background:#1b2836;margin:14px 0 8px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--g)}
+.vmsg{text-align:center;font-size:15px;color:var(--mut);margin:0;min-height:24px}
+.hero .head.c{margin-left:auto;margin-right:auto;text-align:center}
+.oferta{max-width:560px;margin:26px auto 0;border:1.5px solid var(--g);border-radius:22px;padding:26px 22px;background:linear-gradient(160deg,#143020,#0d1a12);text-align:center;box-shadow:0 0 70px #4cd13722}
+.oferta .btn{width:100%}.oferta .trust{justify-content:center}
+.ct b.t{display:block;font:700 20px/1.2 "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
+.ct p{font-size:15px;margin:0 0 14px}
+.reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.reloj div{background:#0b131c;border:1px solid #24364a;border-radius:12px;padding:10px 4px;font-size:12px;color:var(--mut)}
+.reloj b{display:block;font:700 30px/1.1 "Space Grotesk",Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.suma{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1.5px dashed #4cd13799;border-radius:14px;padding:14px;margin:0 0 16px;background:#0b131c;cursor:pointer}
+.suma input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--g)}
+.suma b{display:block}.suma span{font-size:14px;color:var(--mut)}.suma em{font-style:normal;color:var(--g);font-weight:800;white-space:nowrap}
+.suma:focus-within{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:600px){.hero{padding-top:20px}.hero .head{margin-bottom:18px}.hero .head h1{font-size:29px;margin-bottom:10px}.hero .head p{font-size:15px;line-height:1.5;margin:0}.hero .tag{font-size:12px;padding:5px 12px;margin-bottom:12px}}
+/* flujo */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;color:var(--ink)}
+.flow div small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
+.flow .tu{border-color:var(--g);background:linear-gradient(135deg,#143020,#0f1c14)}
+.flow .tu small{color:var(--g);font-weight:700}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow div:last-child{grid-column:1/-1}}
+/* ancla */
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:26px}
+.cost>div{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.cost ul{margin:10px 0 0;padding-left:18px;color:var(--mut)}.cost li{margin:6px 0}
+.cost .us{border-color:var(--g);background:linear-gradient(135deg,#143020,#0f1c14)}
+.cost .us strong{font-size:44px;font-family:"Space Grotesk";color:var(--g);display:block;line-height:1;margin:8px 0}
+/* story */
+.story{max-width:760px}
+.story p{font-size:18px}
+.big{font-size:22px;color:var(--ink);border-left:3px solid var(--g);padding-left:18px;margin:26px 0}
+/* equation */
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:30px}
+.eq div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.eq b{display:block;color:var(--g);font-size:15px;margin-bottom:6px}
+.eq span{color:var(--ink)}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:30px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.item .n{flex:none;width:44px;height:44px;font-size:20px;border-radius:10px;background:#4cd1371a;color:var(--g);display:grid;place-items:center;font-weight:800;font-family:"Space Grotesk"}
+.item h3{font-size:18px;margin:2px 0 6px}.item p{margin:0;font-size:15px}
+.item.main{grid-column:1/-1;border-color:#4cd13788;background:linear-gradient(135deg,#12261a,#101b28)}
+.item.main h3{font-size:22px}
+.price{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:stretch}
+.price>div{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+.price .old{font-size:15px;color:var(--mut)}
+.price .old s{font-size:30px;font-weight:800;color:#8a95a1;display:block;font-family:"Space Grotesk"}
+.price .now{border-color:var(--g);background:linear-gradient(135deg,#143020,#0f1c14)}
+.price .now strong{font-size:52px;font-family:"Space Grotesk";color:var(--g);display:block;line-height:1;margin:6px 0 10px}
+/* bonus */
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:30px}
+.bonus div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.bonus small{display:inline-block;color:#061206;background:var(--s);font-weight:800;border-radius:6px;padding:2px 8px;font-size:12px;margin-bottom:8px}
+.bonus h3{font-size:17px;margin-bottom:6px}.bonus p{font-size:15px;margin:0 0 8px}
+.bonus em{display:block;color:var(--g);font-style:normal;font-size:14px}
+/* bonos destacados */
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.bx:first-of-type{border-top:0}
+.bx.rev .bt{order:2}
+.bx small{display:inline-block;color:#061206;background:var(--g);font-weight:800;border-radius:6px;padding:3px 9px;font-size:12px;letter-spacing:.04em}
+.bx .obj{font-family:"Space Grotesk";font-size:clamp(24px,2.8vw,34px);line-height:1.15;color:var(--ink);margin:14px 0 12px}
+.bx h3{font-size:19px;color:var(--g);margin:0 0 8px}
+.bx p{font-size:16px;margin:0 0 10px}
+.bx ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:15px}.bx li{margin:5px 0}
+.mock{background:#0b131c;border:1px solid #24364a;border-radius:18px;padding:18px;box-shadow:0 24px 60px #0008;font-size:14px}
+.mock .mh{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #1d2c3c;color:var(--ink);font-weight:700}
+.mock .mh i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.mock .mh em{margin-left:auto;font-style:normal;font-weight:500;color:var(--mut);font-size:12px}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;margin:8px 0;line-height:1.4}
+.bub.in{background:#1a2633;color:#dfe6ee;border-bottom-left-radius:4px}
+.bub.out{background:#16391f;color:#e6ffe3;margin-left:auto;border-bottom-right-radius:4px}
+.bub.ok{background:#4cd137;color:#061206;font-weight:700;margin-left:auto}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #1d2c3c;border-radius:12px;margin:8px 0;background:#0f1a25}
+.row b{color:var(--ink);font-weight:600}.row span{color:var(--mut);font-size:13px}
+.row .chip{margin-left:auto;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.chip.g{background:#4cd13722;color:#8ff07f}.chip.y{background:#ffd16622;color:#ffd166}.chip.b{background:#5aa9ff22;color:#9cc9ff}
+.mock .act{display:flex;gap:8px;margin-top:12px}
+.mock .act a{flex:1;text-align:center;padding:9px;border-radius:10px;font-weight:700;font-size:13px}
+.act .yes{background:var(--g);color:#061206}.act .no{border:1px solid #2a3d50;color:var(--ink)}
+.ex{font-size:11px;color:#6e7884;margin-top:10px;text-align:right}
+@media(max-width:760px){.bx{grid-template-columns:1fr;gap:22px;padding:34px 0}.bx.rev .bt{order:0}}
+
+/* botones fuertes */
+.btn{background:linear-gradient(180deg,#6BEA55,#3CBF26);color:#041004;border-radius:14px;padding:18px 30px;font-size:18px;box-shadow:0 0 0 1px #8ff07f55 inset,0 14px 40px #4cd13755,0 0 60px #4cd13722;position:relative;overflow:hidden;letter-spacing:-.01em}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:shine 3.6s 1.2s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #b9ffad88 inset,0 18px 50px #4cd13777,0 0 80px #4cd13744}
+.btn.big{flex-direction:column;gap:2px;padding:18px 38px;min-width:min(100%,380px)}
+.btn.big .t{font-size:20px;display:flex;align-items:center;gap:10px}
+.btn.big .t::after{content:"→";font-size:22px;transition:transform .2s}
+.btn.big:hover .t::after{transform:translateX(4px)}
+.btn.big .sub{font-size:13px;font-weight:600;opacity:.75}
+.btn.sm::after{display:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:#9fb0a0}
+.trust span::before{content:"✓ ";color:var(--g);font-weight:800}
+
+/* flujo de aprobación */
+.pipe{position:relative;display:grid;grid-template-columns:.9fr .9fr 1.25fr .9fr 1.25fr;gap:14px;margin-top:34px;align-items:stretch}
+.pipe::before{content:"";position:absolute;left:2%;right:2%;top:34px;height:2px;background:linear-gradient(90deg,#4cd13700,#4cd13788 10%,#4cd13788 90%,#4cd13700)}
+.pipe::after{content:"";position:absolute;top:30px;left:2%;width:10px;height:10px;border-radius:50%;background:#b9ffad;box-shadow:0 0 14px 4px #4cd137;animation:travel 6s linear infinite}
+@keyframes travel{from{left:2%}to{left:97%}}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:58px 16px 16px;font-size:14px}
+.st .dot{position:absolute;top:20px;left:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0b131c;border:2px solid #2a3d50;font-size:14px;z-index:1}
+.st h4{font-family:"Space Grotesk";font-size:17px;margin:0 0 4px;color:var(--ink)}
+.st .who{font-size:12px;color:var(--mut);margin-bottom:10px}
+.st.tu{border:1.5px solid var(--g);background:linear-gradient(160deg,#153522,#0d1a12);box-shadow:0 0 40px #4cd13722}
+.st.tu .dot{background:var(--g);border-color:#b9ffad;color:#041004;font-weight:800}
+.st.tu .badge{position:absolute;top:22px;right:14px;font-size:11px;font-weight:800;background:var(--g);color:#041004;border-radius:99px;padding:3px 10px}
+.field{background:#0b131c;border:1px solid #1d2c3c;border-radius:9px;padding:6px 9px;margin:6px 0;font-size:12px;color:#cfd8e1}
+.field i{display:block;font-style:normal;color:#6e7884;font-size:10px}
+.work{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px;color:#cfd8e1}
+.work .sp{width:12px;height:12px;border-radius:50%;border:2px solid #4cd13744;border-top-color:var(--g);animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.doc{background:#0b131c;border:1px solid #1d2c3c;border-radius:10px;padding:10px;font-size:12.5px;color:#dfe6ee;line-height:1.45}
+.doc b{color:var(--g);font-size:11px;display:block;margin-bottom:4px;letter-spacing:.04em}
+.doc .ln{height:6px;border-radius:3px;background:#22313f;margin:6px 0}
+.ab{display:flex;gap:6px;margin-top:10px}
+.ab span{flex:1;text-align:center;padding:8px 4px;border-radius:9px;font-weight:800;font-size:12px}
+.ab .y{background:var(--g);color:#041004}.ab .n{border:1px solid #2a3d50;color:#cfd8e1}
+.phone{width:120px;margin:0 auto;border-radius:18px;border:3px solid #22313f;overflow:hidden;aspect-ratio:9/16;background:#000 center/cover}
+.wave{display:flex;align-items:center;gap:2px;height:22px}
+.wave i{flex:1;background:var(--g);border-radius:2px;animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
+.cal i{aspect-ratio:1;border-radius:4px;background:#16222e}.cal i.on{background:var(--g);box-shadow:0 0 8px #4cd137}
+@media(max-width:900px){.pipe{grid-template-columns:1fr;gap:12px;padding-left:22px}.pipe::before{left:6px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(#4cd13700,#4cd13788 8%,#4cd13788 92%,#4cd13700)}.pipe::after{left:2px;top:2%;animation:travelv 6s linear infinite}@keyframes travelv{from{top:2%}to{top:97%}}.st .dot{left:-31px;top:18px}.st{padding-top:16px}.phone{width:140px}}
+
+/* equipo de agentes */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.ag{background:linear-gradient(180deg,#111e2c,#0c151f);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.ag:hover{border-color:#4cd13788;transform:translateY(-3px)}
+.ag .pic{height:150px;background:radial-gradient(circle at 50% 70%,#1d4a2a 0,#0c151f 70%);display:grid;place-items:center;position:relative}
+.ag .pic img{height:146px;width:auto;mix-blend-mode:lighten}
+.ag .pic .emo{font-size:58px;filter:drop-shadow(0 0 18px #4cd13766)}
+.ag .pic .lbl{position:absolute;left:12px;top:12px;font:700 11px/1 "Space Grotesk";letter-spacing:.08em;color:#8ff07f;background:#0b131ccc;border:1px solid #4cd13755;border-radius:99px;padding:5px 9px}
+.ag .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ag h3{font-size:19px;margin:0}
+.ag p{font-size:14px;margin:0}
+.ag .out{margin-top:auto;background:#0b131c;border:1px solid #1d2c3c;border-radius:12px;padding:10px;font-size:12px;color:#cfd8e1}
+.ag .out b{display:block;font-size:10px;letter-spacing:.08em;color:#6e7884;margin-bottom:6px}
+.subs{display:flex;flex-wrap:wrap;gap:5px}
+.subs span{font-size:11px;font-weight:700;color:#cfe9c9;background:#4cd13718;border:1px solid #4cd13733;border-radius:99px;padding:3px 8px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:46px}
+.bars i{flex:1;background:#2a3d50;border-radius:4px 4px 0 0;position:relative}
+.bars i.w{background:var(--g);box-shadow:0 0 10px #4cd13788}
+.thumbs{display:flex;gap:5px}.thumbs i{flex:1;aspect-ratio:9/16;border-radius:6px;background:#000 center/cover;border:1px solid #22313f}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ex2{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);display:flex;gap:16px;align-items:flex-start}
+.ex2 .ic{flex:none;width:52px;height:52px;border-radius:14px;background:#4cd1371a;border:1px solid #4cd13744;display:grid;place-items:center;font-size:26px}
+.ex2 h3{font-size:18px;margin:0 0 6px}.ex2 p{font-size:14px;margin:0}
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,1fr)}.extra{grid-template-columns:1fr}}
+.orq{display:grid;grid-template-columns:220px 1fr;gap:0;background:linear-gradient(135deg,#123020,#0c151f 60%);border:1px solid #4cd13788;border-radius:22px;overflow:hidden;margin:26px 0 10px;box-shadow:0 0 40px #4cd13722}
+.orq-pic{background:radial-gradient(circle at 50% 65%,#2a6b3a 0,#0c151f 75%);display:grid;place-items:center;position:relative;min-height:200px}
+.orq-pic img{height:190px;width:auto;mix-blend-mode:lighten}
+.orq-pic .lbl{position:absolute;left:12px;top:12px;font:700 11px/1 "Space Grotesk";letter-spacing:.08em;color:#0b131c;background:var(--g);border-radius:99px;padding:6px 10px}
+.orq-bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.orq-bd h3{font-size:23px;margin:0;line-height:1.2}
+.orq-bd p{font-size:15px;margin:0}
+.orq-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.orq-flow span{border-radius:99px;padding:6px 12px;border:1px solid #1d2c3c;background:#0b131c;color:#cfd8e1}
+.orq-flow .me{background:#fff;color:#0b131c;font-weight:700}
+.orq-flow .dir{background:var(--g);color:#0b131c;font-weight:700}
+.orq-flow i{color:var(--g);font-style:normal;font-weight:700}
+.orq .out{background:#0b131c;border:1px solid #1d2c3c;border-radius:12px;padding:10px;font-size:12px;color:#cfd8e1}
+.orq .out b{display:block;font-size:10px;letter-spacing:.08em;color:#6e7884;margin-bottom:6px}
+.orq-sub{margin:18px 0 12px;font-weight:600;color:#cfd8e1}
+@media(max-width:560px){.orq{grid-template-columns:1fr}.orq-pic{min-height:170px}.orq-pic img{height:160px}.orq-bd h3{font-size:21px}}
+@media(max-width:560px){.team{grid-template-columns:1fr}.ag .pic{height:130px}}
+
+/* bono 2: mapa */
+.map{position:relative;height:250px;border-radius:12px;overflow:hidden;background:
+ linear-gradient(90deg,transparent 47%,#2b3b4c 47%,#2b3b4c 53%,transparent 53%) 0 0/160px 100%,
+ linear-gradient(0deg,transparent 46%,#2b3b4c 46%,#2b3b4c 54%,transparent 54%) 0 0/100% 120px,
+ linear-gradient(90deg,transparent 49%,#1c2836 49%,#1c2836 51%,transparent 51%) 40px 0/80px 100%,
+ linear-gradient(0deg,transparent 48%,#1c2836 48%,#1c2836 52%,transparent 52%) 0 30px/100% 60px,
+ radial-gradient(circle at 75% 25%,#1a3324 0 60px,transparent 61px),#121b25}
+.map .search{position:absolute;left:10px;right:10px;top:10px;background:#0b131cf2;border:1px solid #2a3d50;border-radius:99px;padding:8px 14px;font-size:12.5px;color:#dfe6ee;display:flex;gap:8px;align-items:center}
+.pin{position:absolute;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff5a5f;box-shadow:0 4px 10px #0008}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.pin.g{background:var(--g);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-45deg) translate(3px,-3px)}}
+.place{position:absolute;left:10px;right:10px;bottom:10px;background:#0b131cf5;border:1px solid #4cd13766;border-radius:12px;padding:10px 12px;font-size:12.5px}
+.place b{font-size:14px}.place .stars{color:#ffd166}
+.place .opp{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;background:#4cd13722;color:#8ff07f;border-radius:99px;padding:2px 8px}
+.dm{margin-top:12px;background:#0b131c;border:1px solid #2a3d50;border-radius:14px;padding:12px}
+.dm .h{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfd8e1;margin-bottom:8px}
+.dm .av{width:26px;height:26px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);padding:2px}
+.dm .av i{display:block;width:100%;height:100%;border-radius:50%;background:#1a2633}
+.dm .msg{background:#2a3d50;color:#eef2f6;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:13px;margin-left:12%}
+.mock2{display:grid;gap:0}
+
+/* bono 4: paquetes y normas */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pk>div{background:#0f1a25;border:1px solid #1d2c3c;border-radius:12px;padding:12px 10px;text-align:center}
+.pk>div.r{border-color:var(--g);background:linear-gradient(160deg,#153522,#0d1a12);transform:translateY(-6px)}
+.pk h5{margin:0 0 4px;font:700 13px "Space Grotesk";color:var(--ink)}
+.pk .pr{font:700 15px "Space Grotesk";color:var(--g);margin:6px 0}
+.pk ul{list-style:none;padding:0;margin:0;font-size:11px;color:#aab6c2;text-align:left}
+.pk li{margin:4px 0}.pk li::before{content:"✓ ";color:var(--g)}
+.pk .rb{display:inline-block;font-size:9px;font-weight:800;background:var(--g);color:#041004;border-radius:99px;padding:2px 7px;margin-bottom:6px}
+.nor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.nor div{border-radius:12px;padding:10px;font-size:12px;line-height:1.4}
+.nor .no{background:#3a1518;border:1px solid #ff5a5f55;color:#ffd0d2}
+.nor .si{background:#12301b;border:1px solid #4cd13755;color:#d6ffd0}
+.nor b{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:4px}
+@media(max-width:560px){.pk{grid-template-columns:1fr}.pk>div.r{transform:none}}
+
+/* guarantee */
+.guar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:26px}
+.guar div{border:1px solid #4cd13766;border-radius:18px;padding:26px;background:#0f1c14}
+.guar b{display:block;font-size:20px;margin-bottom:8px;font-family:"Space Grotesk"}
+.pend{color:#ffd166;font-weight:700}
+/* authority */
+.auth{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.auth .q{font-size:clamp(22px,2.6vw,30px);color:var(--ink);font-family:"Space Grotesk";line-height:1.25;flex:1 1 420px}
+.auth .who{color:var(--mut);font-size:15px;margin-top:12px;font-family:Inter}
+.auth img{width:180px;opacity:.9}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--g);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 0,#14301f 0,transparent 60%)}
+.final p{max-width:620px;margin:0 auto 24px}
+footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid var(--line)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#070b10f0;border-top:1px solid var(--line);padding:10px 16px;display:none;justify-content:center;gap:12px;align-items:center;backdrop-filter:blur(12px)}
+.sticky span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){section{padding:60px 0}.panelbox{height:72vh;border-radius:16px}.sticky{display:flex}.hero{padding-top:24px}header.top .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Meta Pixel: Henko Equipo de agentes (4675389386060848) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4675389386060848');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'USD'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4675389386060848&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="logo_h.png" alt="Henko IA">
+  <a class="btn sm si-no-vio" href="#video">Ver el video</a><a class="btn sm si-vio" href="#oferta" data-cta>Quiero mi equipo de agentes</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="head c">
+    <span class="tag">Para agencias, community managers y freelancers de contenido</span>
+    <h1>El equipo de agentes que produce decenas de reels por cliente, sin editores</h1>
+    <p>Tus clientes publican todos los días sin grabarse. Tú das el contexto; los agentes de Claude escriben, ponen la voz, editan el clon y programan. Y los instalamos juntos en una llamada grupal en vivo.</p>
+  </div>
+  <div id="video" class="vbox">
+    <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline preload="metadata"></video>
+      <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
+    <div class="vbar si-no-vio"><i id="vbar"></i></div>
+    <p class="vmsg si-no-vio" id="vmsg">Míralo completo: al final se abre la oferta del grupo de enero.</p>
+  </div>
+  <div id="oferta" class="oferta si-vio" tabindex="-1">
+    <div class="ct" id="ct"><b class="t">El grupo de enero cierra en</b>
+      <div class="reloj" id="reloj" role="timer"><div><b>0</b>días</div><div><b>00</b>horas</div><div><b>00</b>min</div><div><b>00</b>seg</div></div>
+      <p>Si entras antes, te llevas <b>30 días del agente de WhatsApp de Henko</b> para mostrarlo a tus clientes y revenderlo. Después no se incluye.</p></div>
+    <label class="suma" id="suma"><input type="checkbox" id="pack"><span><b>Suma el pack de 100 ganchos por <em>USD 10</em></b>Cien primeras frases listas para adaptar a cada cliente. Este precio termina con el contador.</span></label>
+    <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · pago único</span></a>
+    <div class="trust"><span>7 días sin preguntas</span><span>30 reels en 30 días o te devolvemos el dinero</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Este es el panel que te llevas, funcionando</h2>
+  <div class="panelbox">
+    <iframe src="panel/index.html" title="Panel en vivo del equipo de agentes" loading="eager" allow="fullscreen"></iframe>
+    <div class="panelhint">Toca un robot · aprueba una pieza</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Tú apruebas dos veces. Los agentes hacen el resto</h2>
+  <p>Así sale cada reel de cada cliente. Tú solo intervienes en los dos pasos verdes.</p>
+  <div class="pipe">
+    <div class="st"><span class="dot">1</span>
+      <h4>Cargas el contexto</h4><div class="who">Tú · una sola vez por cliente</div>
+      <div class="field"><i>Negocio</i>Clínica dental</div>
+      <div class="field"><i>Cliente ideal</i>Familias del barrio</div>
+      <div class="field"><i>Tono</i>Cercano, sin tecnicismos</div>
+    </div>
+    <div class="st"><span class="dot">2</span>
+      <h4>Escriben</h4><div class="who">Guionista · Ganchos · Espía</div>
+      <div class="work"><span class="sp"></span>Mirando lo que funciona en su rubro</div>
+      <div class="work"><span class="sp"></span>Escribiendo el guion</div>
+      <div class="work"><span class="sp"></span>10 ganchos para probar</div>
+    </div>
+    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 1</span>
+      <h4>Apruebas el guion</h4><div class="who">Lo lees y decides</div>
+      <div class="doc"><b>GANCHO</b>«¿Cuánto hace que no vas al dentista?»<div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div></div>
+      <div class="ab"><span class="y">Aprobar</span><span class="n">Pedir cambio</span></div>
+    </div>
+    <div class="st"><span class="dot">4</span>
+      <h4>Producen</h4><div class="who">Voz · Editor de clon · Publicador</div>
+      <div class="wave"><i style="height:40%"></i><i style="height:90%;animation-delay:.1s"></i><i style="height:60%;animation-delay:.2s"></i><i style="height:100%;animation-delay:.3s"></i><i style="height:50%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.5s"></i><i style="height:45%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.7s"></i></div>
+      <div class="work"><span class="sp"></span>Video con el clon</div>
+      <div class="work"><span class="sp"></span>Subtítulos y cortes</div>
+    </div>
+    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 2</span>
+      <h4>Apruebas el video</h4><div class="who">Y queda programado</div>
+      <div class="phone" style="background-image:url(panel/media/espiar.jpg)"></div>
+      <div class="ab"><span class="y">Aprobar y programar</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap story">
+  <h2>Lo que crees que tienes que aprender, y lo que pasa de verdad</h2>
+  <p>Cuando ves un reel hecho con un clon de inteligencia artificial, lo primero que piensas es en todo lo que vas a tener que aprender. A grabar mejor. A editar. A escribir guiones que enganchen. A elegir música, cortar silencios, subir cada video a cada cuenta. Y multiplicas eso por cada cliente.</p>
+  <p>Eso pensaba yo también.</p>
+  <p>Lo que pasó después fue más simple. Le di a Claude el contexto de un negocio: qué vende, a quién, qué le preguntan sus clientes. Claude escribió los guiones y los ganchos. Generó la voz en ElevenLabs. Armó el video con el clon en HeyGen y cortó los silencios. Y dejó el reel programado.</p>
+  <p class="big">Mi trabajo quedó en dos cosas: darle el contexto y aprobar.</p>
+  <p>Eso es lo que te entregamos: los agentes ya entrenados y una llamada en vivo para dejarlos andando con tus clientes. Vas a tener un equipo de agentes que hace los videos por ti.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lo que cuesta hacerlo con personas</h2>
+  <p>Para entregar reels todos los días a varios clientes, una agencia necesita un equipo.</p>
+  <div class="cost">
+    <div><b>Con personas</b><ul><li>Un guionista</li><li>Un editor de video</li><li>Un community manager que publique</li><li>Alguien que mida y arme las campañas</li></ul><p style="margin-top:14px">Son varios sueldos que se pagan todos los meses, y cada cliente nuevo suma horas.</p></div>
+    <div class="us"><b>Con tu equipo de agentes</b><strong class="si-vio">USD 27</strong><p>Un pago. Los ocho puestos instalados en tu Claude y una llamada grupal en vivo para dejarlos andando.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Por qué esto vale tanto</h2>
+  <div class="eq" id="eq"></div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2>Tu equipo de agentes: 8 puestos, cada uno con un trabajo</h2>
+  <p>La misma estructura con la que trabaja Henko, instalada en tu Claude. Cada puesto tiene sus sub-agentes y te entrega algo concreto.</p>
+  <div class="orq">
+    <div class="orq-pic"><img src="img/robots/director.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'🧭'}))"><span class="lbl">DIRECTOR · ORQUESTADOR</span></div>
+    <div class="orq-bd">
+      <h3>Solo hablas con el Director. Él habla con todos los demás.</h3>
+      <p>Le dices qué cliente sigue y qué quieres lograr, como a un jefe de producción. Él le pasa el trabajo a cada puesto, revisa lo que vuelve y te trae solo lo que está listo para aprobar. Lo flojo lo manda a rehacer sin que te enteres.</p>
+      <div class="orq-flow"><span class="me">Tú</span><i>→</i><span class="dir">Director</span><i>→</i><span class="crew">Guionista · Editor de clon · Editor de motion · Publicador · Analista · Media Buyer · Equipo comercial</span></div>
+      <div class="out"><b>TE ENTREGA</b>Una sola conversación para toda la agencia, y en tu bandeja solo piezas que pasaron su revisión</div>
+    </div>
+  </div>
+  <p class="orq-sub">Los siete puestos que coordina:</p>
+  <div class="team">
+    <div class="ag"><div class="pic"><img src="img/robots/guionista.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'✍️'}))"><span class="lbl">GUIONISTA</span></div><div class="bd">
+      <h3>Guionista</h3><p>Escribe los guiones de cada cliente con su rubro y su manera de hablar.</p>
+      <div class="subs"><span>Ganchos</span><span>Oferta y bio</span></div>
+      <div class="out"><b>TE ENTREGA</b>El guion y 10 ganchos por video para probar</div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/clon.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'🎙️'}))"><span class="lbl">EDITOR DE CLON</span></div><div class="bd">
+      <h3>Editor de clon</h3><p>Genera la voz del cliente en ElevenLabs y arma el video con su clon en HeyGen: el cliente habla a cámara sin grabarse.</p>
+      <div class="subs"><span>Voz</span><span>Subtítulos</span><span>Cortes</span></div>
+      <div class="out"><b>TE ENTREGA</b><div class="thumbs"><i style="background-image:url(panel/media/clon_sobrino.jpg)"></i><i style="background-image:url(panel/media/clon_cobro.jpg)"></i><i style="background-image:url(panel/media/clon_manual.jpg)"></i></div></div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/motion.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'🎬'}))"><span class="lbl">EDITOR DE MOTION</span></div><div class="bd">
+      <h3>Editor de motion</h3><p>Suma gráficos animados, títulos y ritmo para que el reel no parezca hecho en serie.</p>
+      <div class="subs"><span>Gráficos</span><span>Títulos</span><span>Música</span></div>
+      <div class="out"><b>TE ENTREGA</b><div class="thumbs"><i style="background-image:url(panel/media/ranking.jpg)"></i><i style="background-image:url(panel/media/software.jpg)"></i><i style="background-image:url(panel/media/siete.jpg)"></i></div></div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/publicador.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'📅'}))"><span class="lbl">PUBLICADOR</span></div><div class="bd">
+      <h3>Publicador</h3><p>Programa cada reel aprobado en la cuenta de cada cliente, con portada y caption.</p>
+      <div class="subs"><span>Portadas</span><span>Captions</span><span>Carruseles</span></div>
+      <div class="out"><b>TE ENTREGA</b>El calendario del mes lleno<div class="cal"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/analista.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'📊'}))"><span class="lbl">ANALISTA</span></div><div class="bd">
+      <h3>Analista</h3><p>Revisa la competencia de cada cliente, encuentra los videos que mejor funcionan y los desarma: gancho, estructura, ritmo y llamado. Con eso se rehacen para tu cliente. Y mide cada publicación a las 48 horas.</p>
+      <div class="subs"><span>Espía de competencia</span><span>Desarma virales</span><span>Métricas 48 h</span></div>
+      <div class="out"><b>TE ENTREGA</b>Los videos ganadores del rubro desarmados, listos para rehacer, y qué repetir la semana que viene<div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i class="w" style="height:100%"></i><i style="height:38%"></i><i style="height:55%"></i></div></div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/mediabuyer.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'🎯'}))"><span class="lbl">MEDIA BUYER</span></div><div class="bd">
+      <h3>Media Buyer</h3><p>Toma los reels ganadores y arma las campañas de Meta de cada cliente.</p>
+      <div class="out"><b>TE ENTREGA</b>Campañas listas para activar con tu OK</div></div></div>
+    <div class="ag"><div class="pic"><img src="img/robots/backoffice.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'🗂️'}))"><span class="lbl">EQUIPO COMERCIAL</span></div><div class="bd">
+      <h3>Equipo comercial</h3><p>Los que traen clientes y los cuidan: prospectos, propuestas, informes y cobros.</p>
+      <div class="subs"><span>Prospectador</span><span>Llamadas</span><span>Presupuestos</span><span>Informes</span><span>Cobranzas</span><span>Administrativo</span></div></div></div>
+  </div>
+  <div class="extra">
+    <div class="ex2"><div class="ic">🧩</div><div><h3>80 skills extra</h3><p>Edición, animación y 3D, elegidas de 9 autores con licencia libre. Se suman a tus agentes.</p></div></div>
+    <div class="ex2"><div class="ic">💼</div><div><h3>Kit para vender clones</h3><p>Propuesta comercial, guion de venta de 10 minutos, consentimiento de imagen y voz y checklist de entrega.</p></div></div>
+    <div class="ex2"><div class="ic">🎥</div><div><h3>1 llamada grupal en vivo con Seba</h3><p>Instalamos el equipo juntos y sale el primer reel de un cliente tuyo. Queda grabada.</p></div></div>
+  </div>
+  <div class="price si-vio" id="comprar">
+    <div class="old">Que Henko te instale este sistema cuesta<s>USD 1.000</s>Aquí te damos los mismos agentes y los instalamos contigo en una llamada grupal en vivo.</div>
+    <div class="now">Precio de lanzamiento · grupo de enero<strong>USD 27</strong>
+      <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · acceso inmediato</span></a>
+      <div class="trust"><span>Garantía de 7 días</span><span>30 reels en 30 días o te devolvemos el dinero</span><span>Pago seguro</span></div>
+      <p class="note" style="margin-top:12px">Recibes los agentes y el enlace a tu grupo por correo apenas se confirma. Después puede subir.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Y además: el resto de tu agencia, también con agentes</h2>
+  <p>Producir los reels es la mitad. Estos bonos resuelven las cuatro cosas que frenan a una agencia cuando empieza a crecer.</p>
+
+  <div class="bx">
+    <div class="bt"><small>BONO 1 · SOLO GRUPO DE ENERO</small>
+      <div class="obj">«Me escriben y no llego a contestar»</div>
+      <h3>Demo del agente de WhatsApp de Henko, 30 días</h3>
+      <p>El mismo agente que usamos en Henko: contesta los mensajes que llegan de las campañas, hace las preguntas para calificar y agenda la llamada.</p>
+      <p>Se lo muestras a tus clientes funcionando y puedes revenderlo como servicio tuyo.</p>
+    </div>
+    <div class="mock"><div class="mh"><i></i>Agente de WhatsApp<em>en línea</em></div>
+      <div class="bub in">Hola, vi el anuncio de los reels. ¿Cómo funciona?</div>
+      <div class="bub out">¡Hola! Te cuento en un minuto. ¿Para qué tipo de negocio sería?</div>
+      <div class="bub in">Tengo una clínica dental</div>
+      <div class="bub out">Perfecto. ¿Hoy publican contenido o está parado?</div>
+      <div class="bub in">Parado desde hace meses</div>
+      <div class="bub ok">Te agendé el jueves a las 11:00 ✓</div>
+      <div class="ex">Conversación de ejemplo</div>
+    </div>
+  </div>
+
+  <div class="bx rev">
+    <div class="bt"><small>BONO 2</small>
+      <div class="obj">«¿De dónde saco los clientes?»</div>
+      <h3>El Prospectador configurado para tu nicho</h3>
+      <p>Busca negocios de tu nicho en Google Maps, revisa su Instagram y detecta a los que no publican video. Después les escribe un mensaje personalizado por Instagram o por correo.</p>
+      <p>Lo configuramos contigo, y tú apruebas cada mensaje antes de que salga.</p>
+    </div>
+    <div class="mock mock2"><div class="mh"><i></i>Prospectador<em>buscando</em></div>
+      <div class="map">
+        <div class="search">🔍 clínicas dentales cerca de ti</div>
+        <span class="pin" style="left:18%;top:42%"></span><span class="pin" style="left:62%;top:36%"></span><span class="pin g" style="left:40%;top:52%"></span><span class="pin" style="left:80%;top:58%"></span><span class="pin" style="left:28%;top:66%"></span>
+        <div class="place"><b>Clínica dental del barrio</b> <span class="stars">★★★★★</span><br><span style="color:#aab6c2">Instagram activo · sin reels nuevos hace semanas</span><br><span class="opp">OPORTUNIDAD · le falta video</span></div>
+      </div>
+      <div class="dm"><div class="h"><span class="av"><i></i></span><b style="color:#eef2f6">Mensaje por Instagram</b><span style="margin-left:auto;color:#ffd166;font-weight:700">Espera tu OK</span></div>
+        <div class="msg">Hola, vi las fotos del consultorio nuevo. Les armé un ejemplo de reel con su clínica, ¿se los mando?</div>
+        <div class="ab"><span class="y">Aprobar y enviar</span><span class="n">Editar</span></div>
+      </div>
+      <div class="ex">Datos de ejemplo</div>
+    </div>
+  </div>
+
+  <div class="bx">
+    <div class="bt"><small>BONO 3</small>
+      <div class="obj">«Los informes, las propuestas y los cobros me comen la semana»</div>
+      <h3>El equipo comercial completo: cinco agentes más</h3>
+      <ul>
+        <li><b>Llamadas:</b> resume cada llamada y te dice los próximos pasos.</li>
+        <li><b>Presupuestos:</b> arma la propuesta a partir de la llamada.</li>
+        <li><b>Informes:</b> prepara el informe mensual de cada cliente.</li>
+        <li><b>Cobranzas:</b> avisa antes del vencimiento y manda el enlace de pago.</li>
+        <li><b>Administrativo:</b> agenda, correos y tareas de la agencia.</li>
+      </ul>
+    </div>
+    <div class="mock"><div class="mh"><i></i>Equipo comercial<em>esta semana</em></div>
+      <div class="row"><b>Llamadas</b><span>Resumen de la llamada del martes</span><span class="chip g">Listo</span></div>
+      <div class="row"><b>Presupuestos</b><span>Propuesta para revisar</span><span class="chip y">Tu OK</span></div>
+      <div class="row"><b>Informes</b><span>Informe mensual de 4 clientes</span><span class="chip g">Listo</span></div>
+      <div class="row"><b>Cobranzas</b><span>Recordatorio antes del vencimiento</span><span class="chip b">Enviado</span></div>
+      <div class="row"><b>Administrativo</b><span>Tareas de hoy</span><span class="chip b">Agendadas</span></div>
+      <div class="ex">Datos de ejemplo</div>
+    </div>
+  </div>
+
+  <div class="bx rev">
+    <div class="bt"><small>BONO 4</small>
+      <div class="obj">«No sé cuánto cobrar, y me da miedo prometer de más»</div>
+      <h3>Paquetes listos para vender y guía de normas</h3>
+      <p>Tres paquetes armados para cobrar por volumen de reels, que completas con tus precios.</p>
+      <p>Y una guía de lo que no se puede prometer en reels de clientes de salud y profesiones reguladas, con ejemplos de cómo decirlo bien.</p>
+    </div>
+    <div class="mock"><div class="mh"><i></i>Tus paquetes<em>plantilla</em></div>
+      <div class="pk">
+        <div><h5>Inicial</h5><div class="pr">Tu precio</div><ul><li>Reels por semana</li><li>Guion y publicación</li></ul></div>
+        <div class="r"><span class="rb">RECOMENDADO</span><h5>Crecimiento</h5><div class="pr">Tu precio</div><ul><li>Reels diarios</li><li>Portadas y captions</li><li>Informe mensual</li></ul></div>
+        <div><h5>Completo</h5><div class="pr">Tu precio</div><ul><li>Reels diarios</li><li>Campañas de Meta</li><li>Informe y reunión</li></ul></div>
+      </div>
+      <div class="nor">
+        <div class="no"><b>✗ NO SE PROMETE</b>«Te quitamos el dolor en una sesión»</div>
+        <div class="si"><b>✓ ASÍ SÍ</b>«Así es tu primera consulta con nosotros»</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Doble garantía</h2>
+  <div class="guar">
+    <div><b>7 días sin preguntas</b><p>Si no te gusta, te devolvemos el 100 %.</p></div>
+    <div><b>Garantía de resultado</b><p>Si vas a la llamada (o ves la grabación), instalas los agentes y en 30 días no tienes 30 reels listos para un cliente, te devolvemos el dinero y te quedas con todo.</p></div>
+  </div>
+  <p style="margin-top:26px">La llamada es en vivo y en grupo, para ver los casos de cada uno. Por eso hay cupos: <b>quedan 50 lugares en el grupo de enero, que cierra el 31 de diciembre.</b> La demo de WhatsApp de Henko y el precio de lanzamiento son solo para este grupo.</p>
+</div></section>
+
+<section><div class="wrap auth">
+  <div class="q">«Empecé igual que tú. Hoy, con estos sistemas, más de 200 empresas en Latinoamérica usan nuestros servicios.»<div class="who">Seba Domfrocht, fundador de Henko</div></div>
+  <img src="logo.png" alt="Henko IA">
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Arma hoy tu equipo de agentes</h2>
+  <p>Ocho puestos instalados en tu Claude, 80 skills extra, el kit para vender clones, la demo de WhatsApp por 30 días y una llamada grupal en vivo.</p>
+  <a class="btn big si-no-vio" href="#video"><span class="t">Ver el video</span><span class="sub">Al final se abre la oferta</span></a>
+  <a class="btn big si-vio" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · acceso inmediato</span></a>
+  <div style="display:flex;justify-content:center"><div class="trust"><span>Garantía de 7 días</span><span>30 reels en 30 días o te devolvemos el dinero</span><span>Pago seguro</span></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Henko IA · Los resultados dependen de cada agencia, de sus clientes y de sus planes de herramientas. Meta pide marcar el contenido hecho con IA.</div></footer>
+
+<div class="sticky si-vio"><span><span data-total>USD 27</span> · garantía de 7 días</span><a class="btn sm" href="#" data-checkout>Lo quiero</a></div>
+
+<script>
+{
+// Oferta después de la compra: se configura en Whop (auditoría / servicio DFY).
+const CHECKOUT = 'https://whop.com/checkout/plan_wX0Y7d6sv4wAC/'; // Whop: «Tu equipo de agentes · Henko», USD 27 pago único (plan oculto).
+
+const eq = [
+  ['El resultado', 'Reels diarios para cada cuenta, sin que tu cliente grabe'],
+  ['Que funcione de verdad', 'Agentes ya entrenados, una llamada en vivo con Seba y doble garantía'],
+  ['Rápido', 'El primer reel de un cliente sale en la llamada'],
+  ['Sin esfuerzo', 'No editas, no grabas, no escribes: revisas y apruebas']
+];
+
+
+const faq = [
+  ['¿Tengo que saber editar o programar?', 'No. Los agentes trabajan dentro de Claude. Tú les das el contexto de cada cliente y apruebas.'],
+  ['¿Qué herramientas necesito? ¿Están incluidas?', 'No están incluidas: se pagan aparte, cada una con su plan. Necesitas Claude, una herramienta de clon (HeyGen) y una de voz (ElevenLabs). Si manejas varios clientes, revisa cuántos clones y voces permite tu plan; lo vemos en la llamada.'],
+  ['¿El panel 3D viene incluido?', 'Sí. Es el que ves arriba: se instala con tu equipo y muestra en vivo qué hace cada agente y qué espera tu aprobación.'],
+  ['¿Puedo revender la demo de WhatsApp de Henko?', 'Sí. Se la muestras a tus clientes y puedes revenderla como servicio tuyo. Dura 30 días.'],
+  ['¿Mis clientes van a aceptar un clon?', 'El kit trae el guion de venta y la plantilla de consentimiento. La mejor prueba es mostrarle un reel hecho con un clon.'],
+  ['¿Puedo usar la cara y la voz de mi cliente?', 'Solo con su autorización por escrito. La plantilla del kit es genérica: revísala con un abogado de tu país.'],
+  ['¿El Prospectador manda WhatsApp a cualquiera?', 'El primer contacto va por correo o mensaje de Instagram. WhatsApp, solo con quien te respondió, para cuidar tu número y respetar las reglas de WhatsApp.'],
+  ['¿Cuántos clientes puedo atender?', 'Depende de tu ritmo y de tus planes de herramientas. El sistema está pensado para que atiendas muchos más con el mismo equipo.'],
+  ['¿Se nota que es inteligencia artificial?', 'Depende del material base, de la escritura para la voz y de los cortes. Lo revisamos en vivo. Meta pide marcar la etiqueta de IA.'],
+  ['¿Cuándo es la llamada?', 'En enero, una sola llamada grupal. Queda grabada.'],
+  ['¿Y si prefiero que Henko lo haga por mí?', 'Después de comprar te ofrecemos una auditoría con nuestro equipo. Si calificas, instalamos el sistema completo en tu agencia y lo dejamos andando.']
+];
+const $ = id => document.getElementById(id);
+$('eq').innerHTML = eq.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('faqList').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+// Pack de ganchos (USD 10): falta crear en Whop el plan de USD 37. Mientras esté vacío, la casilla no se muestra.
+const CHECKOUT_PACK = '';
+const CIERRE = Date.parse('2026-12-31T23:59:59-05:00'); // cierre real del grupo de enero: no se reinicia por visita
+const SE_ABRE = 151.5; // segundo en que Seba dice «toca el botón de abajo»
+const previa = document.documentElement.hasAttribute('data-previa'); // solo en la copia de vista previa
+const pack = $('pack'), conPack = () => pack.checked && Date.now() < CIERRE;
+const pinta = () => document.querySelectorAll('[data-total]').forEach(e => e.textContent = conPack() ? 'USD 37' : 'USD 27');
+pack.addEventListener('change', pinta);
+if (!CHECKOUT_PACK && !previa) $('suma').remove();
+for (const a of document.querySelectorAll('[data-checkout]')) {
+  a.href = CHECKOUT;
+  a.addEventListener('click', e => {
+    if (conPack() && !CHECKOUT_PACK) { e.preventDefault(); a.querySelector('.sub, .t')?.replaceChildren('Falta crear el pago de USD 37 en Whop'); return; }
+    a.href = conPack() ? CHECKOUT_PACK : CHECKOUT;
+    if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD'});
+  });
+}
+// compra: Whop vuelve a esta misma página con ?compra=ok (configurar en Whop: redirección tras el pago)
+(() => {
+  const q = new URLSearchParams(location.search);
+  const pid = q.get('payment_id') || q.get('receipt_id') || q.get('pay_id') || '';
+  if (!(q.get('compra') === 'ok' || pid)) return;
+  const k = 'henko_compra_' + (pid || 'ok');
+  if (localStorage.getItem(k)) return;
+  localStorage.setItem(k, '1');
+  if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:27, currency:'USD'}, pid ? {eventID: pid} : undefined);
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
+  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal.</p></div>';
+  document.body.append(d);
+})();
+// contador
+const reloj = [...$('reloj').querySelectorAll('b')], dos = n => String(n).padStart(2, '0');
+const tic = () => {
+  const r = Math.floor((CIERRE - Date.now()) / 1000);
+  if (r <= 0) { $('ct').hidden = true; const x = $('suma'); if (x) x.remove(); pack.checked = false; pinta(); return false; }
+  [Math.floor(r / 86400), dos(Math.floor(r / 3600) % 24), dos(Math.floor(r / 60) % 60), dos(r % 60)].forEach((v, i) => reloj[i].textContent = v);
+  return true;
+};
+if (tic()) { const t = setInterval(() => tic() || clearInterval(t), 1000); }
+// video: la oferta se abre al llegar al final, sin poder adelantar
+const v = $('vsl'), bp = $('vplay');
+const guarda = () => { try { localStorage.setItem('vslVista', '1'); } catch {} };
+const vista = () => { try { return localStorage.getItem('vslVista') === '1'; } catch { return false; } };
+const abre = baja => {
+  if (document.body.classList.contains('vio')) return;
+  document.body.classList.add('vio'); v.controls = true; bp.hidden = true; guarda();
+  if (baja) $('oferta').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+};
+let tope = 0;
+bp.addEventListener('click', () => v.paused ? v.play().catch(() => {}) : v.pause());
+v.addEventListener('play', () => { bp.classList.add('anda'); bp.setAttribute('aria-label', 'Pausar el video'); });
+v.addEventListener('pause', () => { bp.classList.remove('anda'); $('vtxt').textContent = 'Seguir viendo'; bp.setAttribute('aria-label', 'Seguir viendo el video'); });
+v.addEventListener('seeking', () => { if (!document.body.classList.contains('vio') && v.currentTime > tope + 1.5) v.currentTime = tope; });
+v.addEventListener('timeupdate', () => {
+  if (document.body.classList.contains('vio') || v.seeking) return;
+  tope = Math.max(tope, v.currentTime); // los saltos hacia adelante ya los frena «seeking»
+  const f = Math.max(0, Math.ceil(SE_ABRE - tope));
+  $('vbar').style.width = Math.min(100, tope / SE_ABRE * 100) + '%';
+  $('vmsg').textContent = `La oferta se abre en ${Math.floor(f / 60)}:${dos(f % 60)}`;
+  if (tope >= SE_ABRE) abre(true);
+});
+v.addEventListener('ended', () => { if (tope >= SE_ABRE - 3) abre(true); });
+v.addEventListener('error', () => abre(false)); // si el video no carga, nadie queda sin poder comprar
+if (vista()) abre(false);
+}
+</script>
+</body>
+</html>
