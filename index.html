@@ -615,6 +615,18 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
     if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD'});
   });
 }
+// Upsell llamada 1-1 (USD 47): vacío = no se muestra
+const CHECKOUT_LLAMADA = '';
+const CALENDLY_LLAMADA = '';
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('llamada') !== 'ok') return;
+  if (window.fbq && !localStorage.getItem('henko_llamada_ok')) { localStorage.setItem('henko_llamada_ok','1'); fbq('track','Purchase',{content_name:'Llamada 1-1',value:47,currency:'USD'}); }
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
+  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">📅</div><h2 style="margin:8px 0">¡Tu llamada 1-1 está confirmada!</h2><p>Elige el día y la hora. Trae los datos de tus 3 primeros clientes.</p>' + (CALENDLY_LLAMADA ? '<a href="' + CALENDLY_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Reservar mi llamada</a>' : '<p>Te escribimos por correo para agendarla.</p>') + '</div>';
+  document.body.append(d);
+})();
 // compra: Whop vuelve a esta misma página con ?compra=ok (configurar en Whop: redirección tras el pago)
 (() => {
   const q = new URLSearchParams(location.search);
@@ -626,7 +638,7 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
   if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:27, currency:'USD'}, pid ? {eventID: pid} : undefined);
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
-  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal.</p></div>';
+  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal. El agente instalador deja todo listo en minutos.</p>' + (CHECKOUT_LLAMADA ? '<hr style="margin:18px 0;border:0;border-top:1px solid #ddd"><p style="font-weight:700;margin:0 0 6px">¿Quieres salir hoy con tus 3 primeros clientes funcionando?</p><p style="margin:0 0 14px;font-size:14px">Lo configuramos juntos en una llamada 1-1 de una hora: cargamos el contexto de cada cliente y salen los primeros guiones y el calendario del mes. 10 cupos por semana.</p><a href="' + CHECKOUT_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Quiero mi llamada 1-1 · USD 47</a><a href="#" onclick="this.closest(\'div[style*=fixed]\').remove();return false" style="display:block;margin-top:10px;color:#666;font-size:13px">No, gracias</a>' : '') + '</div>';
   document.body.append(d);
 })();
 // contador
