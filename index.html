@@ -45,6 +45,27 @@ header.top img{height:22px}
 /* video primero: lo que lleva .si-vio aparece al terminar el video */
 body:not(.vio) .si-vio{display:none!important}
 body.vio .si-no-vio{display:none!important}
+/* logos de clientes y testimonios */
+.logos{margin:34px auto 0;max-width:1100px;text-align:center}
+.logos p{color:var(--mut);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
+.logos .cinta{overflow:hidden;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos .pista{display:flex;width:max-content;animation:cinta 60s linear infinite}
+.logos .pista img{height:150px;width:auto;display:block;flex:none}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.logos .pista{animation:none}}
+.testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:30px}
+.testi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.testi q{font-family:"Space Grotesk";font-size:19px;line-height:1.35;color:var(--ink)}
+.testi .quien{color:var(--mut);font-size:14px}.testi .quien b{color:var(--g);display:block;font-size:15px}
+.testi button{align-self:flex-start;background:transparent;border:1px solid var(--g);color:var(--g);border-radius:999px;padding:8px 16px;font:600 14px Inter;cursor:pointer}
+.testi button.anda{background:var(--g);color:#08140a}
+/* todo lo de abajo del video se carga recién al verlo */
+body:not(.vio) main > section:not(.hero){display:none!important}
+body:not(.vio) .sticky{display:none!important}
+body.vio main > section:not(.hero){animation:sube .7s ease both}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.vio main > section:not(.hero){animation:none}}
+.vmsg b{color:#51CA3B}
 .vbox{max-width:400px;margin:0 auto}
 .vbox .marco{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2a3d50;background:#000;aspect-ratio:9/16;box-shadow:0 30px 80px #0009,0 0 60px #4cd13722}
 .vbox video{width:100%;height:100%;display:block;object-fit:cover}
@@ -310,13 +331,13 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
   <div class="head c">
     <span class="tag">Para agencias, community managers y freelancers de contenido</span>
     <h1>El equipo de agentes que produce decenas de reels por cliente, sin editores</h1>
-    <p>Tus clientes publican todos los días sin grabarse. Tú das el contexto; los agentes de Claude escriben, ponen la voz, editan el clon y programan. Y se instalan solos: un agente instalador los deja listos en minutos.</p>
+    <p>Tus clientes publican todos los días sin grabarse. Los agentes escriben, editan y programan, y se instalan solos en minutos.</p>
   </div>
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
     <div class="vbar si-no-vio"><i id="vbar"></i></div>
-    <p class="vmsg si-no-vio" id="vmsg">Míralo completo: al final se abre la oferta del grupo de enero.</p>
+    <p class="vmsg si-no-vio" id="vmsg">Míralo completo: al final se abre todo lo que incluye y la oferta del grupo de enero.</p>
   </div>
   <div id="oferta" class="oferta si-vio" tabindex="-1">
     <div class="ct" id="ct"><b class="t">El grupo de enero cierra en</b>
@@ -325,6 +346,21 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <label class="suma" id="suma"><input type="checkbox" id="pack"><span><b>Suma el calendario de 30 días por <em>USD 10</em></b>Tu mes de contenido por cliente, con fechas y listo para importar en Metricool. Este precio termina con el contador.</span></label>
     <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · pago único</span></a>
     <div class="trust"><span>7 días sin preguntas</span><span>30 reels en 30 días o te devolvemos el dinero</span></div>
+  </div>
+  <div class="logos"><p>Más de 200 empresas en Latinoamérica ya trabajan con Henko</p>
+    <div class="cinta"><div class="pista"><img src="img/logos-clientes.webp" alt="Logos de empresas clientes de Henko"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"><img src="img/logos-clientes.webp" alt="" aria-hidden="true"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lo que dicen los clientes de Henko</h2>
+  <p class="c" style="color:var(--mut)">Audios reales, sacados de las llamadas con clientes.</p>
+  <div class="testis">
+    <div class="testi"><q>El chat hoy está cerrando ventas lindas, que a veces yo ni me entero.</q><div class="quien"><b>Santiago Simone</b>Venta de rollos, tickets altos</div><button type="button" data-audio="media/testimonios/santiago.m4a">▶ Escúchalo</button></div>
+    <div class="testi"><q>Henko está funcionando bárbaro, ha hecho ventas solo.</q><div class="quien"><b>Cristian Romeo</b>Tigrex, mayorista de tecnología</div><button type="button" data-audio="media/testimonios/romeo.m4a">▶ Escúchalo</button></div>
+    <div class="testi"><q>Hoy tengo 50 mensajes y no puede ser, por Henko. No puedo responderlos.</q><div class="quien"><b>Guillermo Vespa</b>Sipiedras</div><button type="button" data-audio="media/testimonios/vespa.m4a">▶ Escúchalo</button></div>
+    <div class="testi"><q>Me voló la cabeza esto. Le pasé el contacto a varios.</q><div class="quien"><b>Lubrifilm Group</b>Lubricantes, Argentina</div><button type="button" data-audio="media/testimonios/lubrifilm.m4a">▶ Escúchalo</button></div>
+    <div class="testi"><q>10 puntos, me sirvió mucho todo esto que hablamos.</q><div class="quien"><b>Ignacio Tortul</b>Sanner equipamientos</div><button type="button" data-audio="media/testimonios/tortul.m4a">▶ Escúchalo</button></div>
   </div>
 </div></section>
 
@@ -651,6 +687,16 @@ const tic = () => {
   return true;
 };
 if (tic()) { const t = setInterval(() => tic() || clearInterval(t), 1000); }
+// testimonios en audio: uno a la vez
+{ const a = new Audio(); let btn = null;
+  const reset = () => { if (btn) { btn.classList.remove('anda'); btn.textContent = '▶ Escúchalo'; } btn = null; };
+  a.addEventListener('ended', reset);
+  document.querySelectorAll('[data-audio]').forEach(b => b.addEventListener('click', () => {
+    if (btn === b) { a.pause(); reset(); return; }
+    reset(); const vv = document.getElementById('vsl'); if (vv && !vv.paused) vv.pause();
+    a.src = b.dataset.audio; a.play().catch(() => {}); btn = b; b.classList.add('anda'); b.textContent = '❚❚ Pausar';
+  }));
+}
 // video: la oferta se abre al llegar al final, sin poder adelantar
 const v = $('vsl'), bp = $('vplay');
 const guarda = () => { try { localStorage.setItem('vslVista', '1'); } catch {} };
@@ -670,7 +716,7 @@ v.addEventListener('timeupdate', () => {
   tope = Math.max(tope, v.currentTime); // los saltos hacia adelante ya los frena «seeking»
   const f = Math.max(0, Math.ceil(SE_ABRE - tope));
   $('vbar').style.width = Math.min(100, tope / SE_ABRE * 100) + '%';
-  $('vmsg').textContent = `La oferta se abre en ${Math.floor(f / 60)}:${dos(f % 60)}`;
+  $('vmsg').textContent = `Todo lo que incluye y la oferta se abren en ${Math.floor(f / 60)}:${dos(f % 60)}`;
   if (tope >= SE_ABRE) abre(true);
 });
 v.addEventListener('ended', () => { if (tope >= SE_ABRE - 3) abre(true); });
