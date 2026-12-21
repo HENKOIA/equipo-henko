@@ -322,7 +322,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <div class="ct" id="ct"><b class="t">El grupo de enero cierra en</b>
       <div class="reloj" id="reloj" role="timer"><div><b>0</b>días</div><div><b>00</b>horas</div><div><b>00</b>min</div><div><b>00</b>seg</div></div>
       <p>Si entras antes, te llevas <b>30 días del agente de WhatsApp de Henko</b> para mostrarlo a tus clientes y revenderlo. Después no se incluye.</p></div>
-    <label class="suma" id="suma"><input type="checkbox" id="pack"><span><b>Suma el pack de 100 ganchos por <em>USD 10</em></b>Cien primeras frases listas para adaptar a cada cliente. Este precio termina con el contador.</span></label>
+    <label class="suma" id="suma"><input type="checkbox" id="pack"><span><b>Suma el calendario de 30 días por <em>USD 10</em></b>Tu mes de contenido por cliente, con fechas y listo para importar en Metricool. Este precio termina con el contador.</span></label>
     <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · pago único</span></a>
     <div class="trust"><span>7 días sin preguntas</span><span>30 reels en 30 días o te devolvemos el dinero</span></div>
   </div>
@@ -597,7 +597,7 @@ const faq = [
 const $ = id => document.getElementById(id);
 $('eq').innerHTML = eq.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
 $('faqList').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-// Pack de ganchos (USD 10): falta crear en Whop el plan de USD 37. Mientras esté vacío, la casilla no se muestra.
+// Bono de USD 10 (calendario / prompts de portada, alternados). Plan de USD 37 en Whop: plan_jGCvPkgiYjtBZ. Vacío = casilla oculta; se activa cuando esté resuelta la entrega del bono.
 const CHECKOUT_PACK = '';
 const CIERRE = Date.parse('2026-12-31T23:59:59-05:00'); // cierre real del grupo de enero: no se reinicia por visita
 const SE_ABRE = 151.5; // segundo en que Seba dice «toca el botón de abajo»
