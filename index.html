@@ -598,8 +598,8 @@ const faq = [
 const $ = id => document.getElementById(id);
 $('eq').innerHTML = eq.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
 $('faqList').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-// Bono de USD 10 (calendario / prompts de portada, alternados). Plan de USD 37 en Whop: plan_jGCvPkgiYjtBZ. Vacío = casilla oculta; se activa cuando esté resuelta la entrega del bono.
-const CHECKOUT_PACK = '';
+// Bono de USD 10: Calendario de 30 días. Producto aparte en Whop «Tu equipo de agentes + Calendario · Henko», plan USD 37 oculto.
+const CHECKOUT_PACK = 'https://whop.com/checkout/plan_QGAKchrTSzTcp/';
 const CIERRE = Date.parse('2026-12-31T23:59:59-05:00'); // cierre real del grupo de enero: no se reinicia por visita
 const SE_ABRE = 151.5; // segundo en que Seba dice «toca el botón de abajo»
 const previa = document.documentElement.hasAttribute('data-previa'); // solo en la copia de vista previa
@@ -612,11 +612,12 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
   a.addEventListener('click', e => {
     if (conPack() && !CHECKOUT_PACK) { e.preventDefault(); a.querySelector('.sub, .t')?.replaceChildren('Falta crear el pago de USD 37 en Whop'); return; }
     a.href = conPack() ? CHECKOUT_PACK : CHECKOUT;
+    try { localStorage.setItem('henko_valor', conPack() ? '37' : '27'); } catch (_) {}
     if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD'});
   });
 }
 // Upsell llamada 1-1 (USD 47): vacío = no se muestra
-const CHECKOUT_LLAMADA = '';
+const CHECKOUT_LLAMADA = 'https://whop.com/checkout/plan_ObsL89cchvNLh/'; // «Configuramos tu equipo… · 1-1 en vivo», USD 47, 10 de stock
 const CALENDLY_LLAMADA = '';
 (() => {
   const q = new URLSearchParams(location.search);
@@ -635,10 +636,10 @@ const CALENDLY_LLAMADA = '';
   const k = 'henko_compra_' + (pid || 'ok');
   if (localStorage.getItem(k)) return;
   localStorage.setItem(k, '1');
-  if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:27, currency:'USD'}, pid ? {eventID: pid} : undefined);
+  if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:(q.get('pack') === '1' || localStorage.getItem('henko_valor') === '37') ? 37 : 27, currency:'USD'}, pid ? {eventID: pid} : undefined);
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
-  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal. El agente instalador deja todo listo en minutos.</p>' + (CHECKOUT_LLAMADA ? '<hr style="margin:18px 0;border:0;border-top:1px solid #ddd"><p style="font-weight:700;margin:0 0 6px">¿Quieres salir hoy con tus 3 primeros clientes funcionando?</p><p style="margin:0 0 14px;font-size:14px">Lo configuramos juntos en una llamada 1-1 de una hora: cargamos el contexto de cada cliente y salen los primeros guiones y el calendario del mes. 10 cupos por semana.</p><a href="' + CHECKOUT_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Quiero mi llamada 1-1 · USD 47</a><a href="#" onclick="this.closest(\'div[style*=fixed]\').remove();return false" style="display:block;margin-top:10px;color:#666;font-size:13px">No, gracias</a>' : '') + '</div>';
+  d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal. El agente instalador deja todo listo en minutos.</p>' + (CHECKOUT_LLAMADA ? '<hr style="margin:18px 0;border:0;border-top:1px solid #ddd"><p style="font-weight:700;margin:0 0 6px">¿Quieres salir hoy con tus 3 primeros clientes funcionando?</p><p style="margin:0 0 14px;font-size:14px">Lo configuramos juntos en una llamada 1-1 de una hora: cargamos el contexto de cada cliente y salen los primeros guiones y el calendario del mes. Hay 10 cupos.</p><a href="' + CHECKOUT_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Quiero mi llamada 1-1 · USD 47</a><a href="#" onclick="this.closest(\'div[style*=fixed]\').remove();return false" style="display:block;margin-top:10px;color:#666;font-size:13px">No, gracias</a>' : '') + '</div>';
   document.body.append(d);
 })();
 // contador
