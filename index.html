@@ -347,7 +347,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
-    <div class="vvel" id="vvel" role="group" aria-label="Velocidad del video"><span>Velocidad</span><button type="button" data-r="1" class="on">1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button></div>
+    <div class="vvel" id="vvel" role="group" aria-label="Velocidad del video"><span>Velocidad</span><button type="button" data-r="1.1" class="on">1.1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button></div>
     <div class="vbar si-no-vio"><i id="vbar"></i></div>
     <p class="vmsg si-no-vio" id="vmsg">Míralo completo: al final se abre todo lo que incluye y la oferta del grupo de enero.</p>
   </div>
@@ -726,6 +726,8 @@ if (tic()) { const t = setInterval(() => tic() || clearInterval(t), 1000); }
 }
 // video: la oferta se abre al llegar al final, sin poder adelantar
 const v = $('vsl'), bp = $('vplay');
+v.defaultPlaybackRate = v.playbackRate = 1.1; v.preservesPitch = true;
+v.addEventListener('loadedmetadata', () => { if (v.playbackRate < 1.1) v.playbackRate = 1.1; });
 const guarda = () => { try { localStorage.setItem('vslVista', '1'); } catch {} };
 const vista = () => { try { return localStorage.getItem('vslVista') === '1'; } catch { return false; } };
 const abre = baja => {
