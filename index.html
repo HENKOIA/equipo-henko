@@ -732,7 +732,7 @@ const guarda = () => { try { localStorage.setItem('vslVista', '1'); } catch {} }
 const vista = () => { try { return localStorage.getItem('vslVista') === '1'; } catch { return false; } };
 const abre = baja => {
   if (document.body.classList.contains('vio')) return;
-  document.body.classList.add('vio'); v.controls = true; bp.hidden = true; guarda();
+  document.body.classList.add('vio'); v.controls = true; bp.hidden = true; guarda(); if (baja) try { window.fbq && fbq('trackCustom','Oferta_Abierta'); } catch {}
   if (baja) $('oferta').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
 };
 let tope = 0;
@@ -753,6 +753,14 @@ document.querySelectorAll('#vvel button').forEach(x => x.addEventListener('click
   document.querySelectorAll('#vvel button').forEach(y => y.classList.toggle('on', y === x));
 }));
 v.addEventListener('ratechange', () => { if (v.playbackRate > 1.5) v.playbackRate = 1.5; });
+// embudo del video: cuántos le dan play y hasta dónde miran
+const ev = (n, d) => { try { window.fbq && fbq('trackCustom', n, d || {}); } catch {} };
+const hitos = new Set(); let dioPlay = false;
+v.addEventListener('play', () => { if (!dioPlay) { dioPlay = true; ev('VSL_Play'); } });
+v.addEventListener('timeupdate', () => {
+  const pc = v.duration ? v.currentTime / v.duration * 100 : 0;
+  for (const h of [25, 50, 75, 95]) if (pc >= h && !hitos.has(h)) { hitos.add(h); ev('VSL_' + h, {velocidad: v.playbackRate}); }
+});
 v.addEventListener('ended', () => { if (tope >= SE_ABRE - 3) abre(true); });
 v.addEventListener('error', () => abre(false)); // si el video no carga, nadie queda sin poder comprar
 if (vista()) abre(false);
