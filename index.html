@@ -114,6 +114,18 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .cost .us{border-color:var(--g);background:linear-gradient(135deg,#143020,#0f1c14)}
 .cost .us strong{font-size:44px;font-family:"Space Grotesk";color:var(--g);display:block;line-height:1;margin:8px 0}
 /* story */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.vs>div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.vsT{display:block;font-family:"Space Grotesk";font-size:20px;margin-bottom:14px}
+.vsA ul,.vsB ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vsA li{display:flex;gap:10px;align-items:center;color:var(--mut);text-decoration:line-through;text-decoration-color:#ff7a7a99;font-size:16px}
+.vsA li span{text-decoration:none;display:inline-block;width:34px;height:34px;border-radius:10px;background:#16212c;display:grid;place-items:center;font-size:17px}
+.vsX{margin-top:14px;color:#ff9a9a;font-weight:700}
+.vsB{border-color:var(--g)!important;background:linear-gradient(135deg,#143020,#0f1c14)!important}
+.vsB li{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700}
+.vsB li span{width:38px;height:38px;border-radius:50%;background:var(--g);color:#06140a;display:grid;place-items:center;font-family:"Space Grotesk";flex:none}
+.vsY{margin-top:18px;color:var(--g);font-weight:700;font-size:17px}
+@media(max-width:620px){.vs{grid-template-columns:1fr}}
 .story{max-width:760px}
 .story p{font-size:18px}
 .big{font-size:22px;color:var(--ink);border-left:3px solid var(--g);padding-left:18px;margin:26px 0}
@@ -400,64 +412,6 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Tú apruebas dos veces. Los agentes hacen el resto</h2>
-  <p>Así sale cada reel de cada cliente. Tú solo intervienes en los dos pasos verdes.</p>
-  <div class="pipe">
-    <div class="st"><span class="dot">1</span>
-      <h4>Cargas el contexto</h4><div class="who">Tú · una sola vez por cliente</div>
-      <div class="field"><i>Negocio</i>Clínica dental</div>
-      <div class="field"><i>Cliente ideal</i>Familias del barrio</div>
-      <div class="field"><i>Tono</i>Cercano, sin tecnicismos</div>
-    </div>
-    <div class="st"><span class="dot">2</span>
-      <h4>Escriben</h4><div class="who">Guionista · Ganchos · Espía</div>
-      <div class="work"><span class="sp"></span>Mirando lo que funciona en su rubro</div>
-      <div class="work"><span class="sp"></span>Escribiendo el guion</div>
-      <div class="work"><span class="sp"></span>10 ganchos para probar</div>
-    </div>
-    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 1</span>
-      <h4>Apruebas el guion</h4><div class="who">Lo lees y decides</div>
-      <div class="doc"><b>GANCHO</b>«Si te sangran las encías al cepillarte, no lo ignores»<div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div></div>
-      <div class="ab"><span class="y">Aprobar</span><span class="n">Pedir cambio</span></div>
-    </div>
-    <div class="st"><span class="dot">4</span>
-      <h4>Producen</h4><div class="who">Voz · Editor de clon · Publicador</div>
-      <div class="wave"><i style="height:40%"></i><i style="height:90%;animation-delay:.1s"></i><i style="height:60%;animation-delay:.2s"></i><i style="height:100%;animation-delay:.3s"></i><i style="height:50%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.5s"></i><i style="height:45%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.7s"></i></div>
-      <div class="work"><span class="sp"></span>Video con el clon</div>
-      <div class="work"><span class="sp"></span>Subtítulos y cortes</div>
-    </div>
-    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 2</span>
-      <h4>Apruebas el video</h4><div class="who">Y queda programado</div>
-      <div class="phone" style="background-image:url(panel/media/espiar.jpg)"></div>
-      <div class="ab"><span class="y">Aprobar y programar</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap story">
-  <h2>Lo que crees que tienes que aprender, y lo que pasa de verdad</h2>
-  <p>Cuando ves un reel hecho con un clon de inteligencia artificial, lo primero que piensas es en todo lo que vas a tener que aprender. A grabar mejor. A editar. A escribir guiones que enganchen. A elegir música, cortar silencios, subir cada video a cada cuenta. Y multiplicas eso por cada cliente.</p>
-  <p>Eso pensaba yo también.</p>
-  <p>Lo que pasó después fue más simple. Le di a Claude el contexto de un negocio: qué vende, a quién, qué le preguntan sus clientes. Claude escribió los guiones y los ganchos. Generó la voz en ElevenLabs. Armó el video con el clon en HeyGen y cortó los silencios. Y dejó el reel programado.</p>
-  <p class="big">Mi trabajo quedó en dos cosas: darle el contexto y aprobar.</p>
-  <p>Eso es lo que te entregamos: los agentes ya entrenados y una llamada en vivo para dejarlos andando con tus clientes. Vas a tener un equipo de agentes que hace los videos por ti.</p>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Lo que cuesta hacerlo con personas</h2>
-  <p>Para entregar reels todos los días a varios clientes, una agencia necesita un equipo.</p>
-  <div class="cost">
-    <div><b>Con personas</b><ul><li>Un guionista</li><li>Un editor de video</li><li>Un community manager que publique</li><li>Alguien que mida y arme las campañas</li></ul><p style="margin-top:14px">Son varios sueldos que se pagan todos los meses, y cada cliente nuevo suma horas.</p></div>
-    <div class="us"><b>Con tu equipo de agentes</b><strong class="si-vio">USD 27</strong><p>Un pago. Los ocho puestos instalados en tu Claude y una llamada grupal en vivo para dejarlos andando.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Por qué esto vale tanto</h2>
-  <div class="eq" id="eq"></div>
-</div></section>
-
 <section id="stack"><div class="wrap">
   <h2>Tu equipo de agentes: 8 puestos, cada uno con un trabajo</h2>
   <p>La misma estructura con la que trabaja Henko, instalada en tu Claude. Cada puesto tiene sus sub-agentes y te entrega algo concreto.</p>
@@ -513,6 +467,69 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     </div>
   </div>
 </div></section>
+
+<section><div class="wrap">
+  <h2>Tú apruebas dos veces. Los agentes hacen el resto</h2>
+  <p>Así sale cada reel de cada cliente. Tú solo intervienes en los dos pasos verdes.</p>
+  <div class="pipe">
+    <div class="st"><span class="dot">1</span>
+      <h4>Cargas el contexto</h4><div class="who">Tú · una sola vez por cliente</div>
+      <div class="field"><i>Negocio</i>Clínica dental</div>
+      <div class="field"><i>Cliente ideal</i>Familias del barrio</div>
+      <div class="field"><i>Tono</i>Cercano, sin tecnicismos</div>
+    </div>
+    <div class="st"><span class="dot">2</span>
+      <h4>Escriben</h4><div class="who">Guionista · Ganchos · Espía</div>
+      <div class="work"><span class="sp"></span>Mirando lo que funciona en su rubro</div>
+      <div class="work"><span class="sp"></span>Escribiendo el guion</div>
+      <div class="work"><span class="sp"></span>10 ganchos para probar</div>
+    </div>
+    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 1</span>
+      <h4>Apruebas el guion</h4><div class="who">Lo lees y decides</div>
+      <div class="doc"><b>GANCHO</b>«Si te sangran las encías al cepillarte, no lo ignores»<div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div></div>
+      <div class="ab"><span class="y">Aprobar</span><span class="n">Pedir cambio</span></div>
+    </div>
+    <div class="st"><span class="dot">4</span>
+      <h4>Producen</h4><div class="who">Voz · Editor de clon · Publicador</div>
+      <div class="wave"><i style="height:40%"></i><i style="height:90%;animation-delay:.1s"></i><i style="height:60%;animation-delay:.2s"></i><i style="height:100%;animation-delay:.3s"></i><i style="height:50%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.5s"></i><i style="height:45%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.7s"></i></div>
+      <div class="work"><span class="sp"></span>Video con el clon</div>
+      <div class="work"><span class="sp"></span>Subtítulos y cortes</div>
+    </div>
+    <div class="st tu"><span class="dot">✓</span><span class="badge">TU OK 2</span>
+      <h4>Apruebas el video</h4><div class="who">Y queda programado</div>
+      <div class="phone" style="background-image:url(panel/media/espiar.jpg)"></div>
+      <div class="ab"><span class="y">Aprobar y programar</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lo que crees que tienes que aprender, y lo que haces de verdad</h2>
+  <div class="vs">
+    <div class="vsA"><b class="vsT">Lo que crees</b>
+      <ul><li><span>🎥</span>Grabar mejor</li><li><span>✂️</span>Editar</li><li><span>✍️</span>Escribir guiones</li><li><span>🎵</span>Elegir música</li><li><span>📤</span>Subir a cada cuenta</li></ul>
+      <p class="vsX">× cada cliente</p></div>
+    <div class="vsB"><b class="vsT">Lo que haces</b>
+      <ol><li><span>1</span>Le das el contexto del cliente</li><li><span>2</span>Apruebas</li></ol>
+      <p class="vsY">El resto lo hacen los agentes.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lo que cuesta hacerlo con personas</h2>
+  <p>Para entregar reels todos los días a varios clientes, una agencia necesita un equipo.</p>
+  <div class="cost">
+    <div><b>Con personas</b><ul><li>Un guionista</li><li>Un editor de video</li><li>Un community manager que publique</li><li>Alguien que mida y arme las campañas</li></ul><p style="margin-top:14px">Son varios sueldos que se pagan todos los meses, y cada cliente nuevo suma horas.</p></div>
+    <div class="us"><b>Con tu equipo de agentes</b><strong class="si-vio">USD 27</strong><p>Un pago. Los ocho puestos instalados en tu Claude y una llamada grupal en vivo para dejarlos andando.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Por qué esto vale tanto</h2>
+  <div class="eq" id="eq"></div>
+</div></section>
+
+
 
 <section><div class="wrap">
   <h2>Y además: el resto de tu agencia, también con agentes</h2>
