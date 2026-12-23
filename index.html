@@ -402,6 +402,23 @@ footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid va
 html[data-var="a"] .solo-bc{display:none!important}
 .hero h1.largo{font-size:clamp(32px,4.6vw,54px)}
 @media(max-width:600px){.hero .head h1.largo{font-size:30px}}
+
+html:not([data-var="c"]) .solo-c{display:none!important}
+html[data-var="c"] #video{display:none!important}
+.bn{max-width:560px;margin:0 auto;border:1px solid #2f5a3a;border-radius:24px;padding:18px;background:radial-gradient(ellipse at 50% 0,#1a4a26 0,#0d1520 70%);box-shadow:0 30px 80px #0009,0 0 70px #4cd13733}
+.bn-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.bn-top b{font-family:"Space Grotesk";font-size:18px}
+.bn-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.04em}
+.bn-live i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 #4cd137aa;animation:bnp 1.6s infinite}
+@keyframes bnp{70%{box-shadow:0 0 0 9px #4cd13700}100%{box-shadow:0 0 0 0 #4cd13700}}
+.bn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bn-r{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:8px 4px 8px;text-align:center}
+.bn-r img{width:100%;max-width:92px;border-radius:10px;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto;animation:bnf 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.bn-r span{display:block;font-size:11.5px;font-weight:700;color:var(--s);margin-top:4px;line-height:1.2}
+@keyframes bnf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bn-ok{display:flex;gap:10px;align-items:center;background:#0a1118;border:1px solid #4cd13766;border-radius:14px;padding:10px 12px;margin:12px 0;text-align:left}
+.bn-ok span{font-size:22px}.bn-ok b{display:block;font-size:14.5px}.bn-ok small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.bn-cta{display:flex;flex-direction:column;width:100%}
+@media (prefers-reduced-motion:reduce){.bn-r img,.bn-live i{animation:none}}
 </style>
 <!-- Meta Pixel: Henko Equipo de agentes (4675389386060848) -->
 <script>
@@ -455,7 +472,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     <p id="hsub">Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.</p>
     <p class="prueba">Más de 200 empresas en Latinoamérica trabajan con Henko · 30 reels en 30 días o te devolvemos el dinero</p>
 <script>
-/* Test A/B/C de promesa (23 dic). A = original · B = escena del lunes · C = agencia de 10 personas. Fijo por visitante. */
+/* Test de promesa (23 dic). A = original · B = escena del lunes · C = agencia de 10 personas, sin video y con banner de los 8 agentes. Fijo por visitante. */
 (function(){
   var V=['a','b','c'], q=new URLSearchParams(location.search).get('v'), v;
   try{ v=localStorage.getItem('henko_var'); }catch(e){}
@@ -474,6 +491,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 })();
 </script>
 
+  </div>
+  <div class="bn solo-c">
+    <div class="bn-top"><span class="bn-live"><i></i>Trabajando ahora</span><b>Tu equipo de 8 agentes</b></div>
+    <div class="bn-grid"><div class="bn-r" style="--i:0"><img src="img/robots/director.png" alt="" loading="eager"><span>Director</span></div><div class="bn-r" style="--i:1"><img src="img/robots/guionista.png" alt="" loading="eager"><span>Guionista</span></div><div class="bn-r" style="--i:2"><img src="img/robots/clon.png" alt="" loading="eager"><span>Editor de clon</span></div><div class="bn-r" style="--i:3"><img src="img/robots/motion.png" alt="" loading="eager"><span>Editor de motion</span></div><div class="bn-r" style="--i:4"><img src="img/robots/publicador.png" alt="" loading="eager"><span>Publicador</span></div><div class="bn-r" style="--i:5"><img src="img/robots/analista.png" alt="" loading="eager"><span>Analista</span></div><div class="bn-r" style="--i:6"><img src="img/robots/mediabuyer.png" alt="" loading="eager"><span>Media buyer</span></div><div class="bn-r" style="--i:7"><img src="img/robots/backoffice.png" alt="" loading="eager"><span>Equipo comercial</span></div></div>
+    <div class="bn-ok"><span>✅</span><div><b>Los reels de tus clientes, listos</b><small>Guion, clon, edición y publicación programada · solo falta tu ok</small></div></div>
+    <a class="btn big bn-cta" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · pago único · garantía de 7 días</span></a>
   </div>
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline muted preload="auto"></video>
@@ -980,6 +1003,7 @@ sn.addEventListener('click', conSonido);
 bp.addEventListener('click', () => { if (v.muted && !v.paused) return conSonido(); v.paused ? v.play().catch(() => {}) : v.pause(); });
 // arranca solo, sin sonido (subtítulos quemados); si el navegador lo bloquea queda el botón de play
 v.muted = true;
+if (window.HENKO_VAR === 'c') { v.removeAttribute('src'); v.preload = 'none'; } else
 v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { v.muted = false; bp.hidden = false; });
 // si en 75 s con la pestaña visible no llegó, se abre igual (sin saltar)
 let enPag = 0; const espera = setInterval(() => { if (document.body.classList.contains('vio')) return clearInterval(espera); if (!document.hidden && ++enPag >= 75) { abre(false); try { window.fbq && fbq('trackCustom','Oferta_Abierta',{por:'tiempo'}); } catch {} clearInterval(espera); } }, 1000);
