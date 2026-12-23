@@ -15,7 +15,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
-h1{font-size:clamp(32px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
 p{margin:0 0 14px;color:var(--mut)}b,strong{color:var(--ink)}
 a{color:var(--g)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -99,7 +99,7 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .suma input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--g)}
 .suma b{display:block}.suma span{font-size:14px;color:var(--mut)}.suma em{font-style:normal;color:var(--g);font-weight:800;white-space:nowrap}
 .suma:focus-within{outline:3px solid #fff;outline-offset:2px}
-@media(max-width:600px){.hero{padding-top:20px}.hero .head{margin-bottom:18px}.hero .head h1{font-size:29px;margin-bottom:10px}.hero .head p{font-size:15px;line-height:1.5;margin:0}.hero .tag{font-size:12px;padding:5px 12px;margin-bottom:12px}}
+@media(max-width:600px){.hero{padding-top:20px}.hero .head{margin-bottom:18px}.hero .head h1{font-size:38px;line-height:1.05;margin-bottom:12px}.hero .head p{font-size:17px;line-height:1.45;margin:0;color:var(--ink)}.hero .tag{font-size:12px;padding:5px 12px;margin-bottom:12px}}
 /* flujo */
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px;counter-reset:f}
 .flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;color:var(--ink)}
@@ -384,8 +384,8 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 <section class="hero"><div class="wrap">
   <div class="head c">
     <span class="tag">Para agencias, community managers y freelancers de contenido</span>
-    <h1>El equipo de agentes que produce decenas de reels por cliente, sin editores</h1>
-    <p>Tus clientes publican todos los días sin grabarse. Los agentes escriben, editan, programan y arman las campañas, y se instalan solos en minutos.</p>
+    <h1 style="text-wrap:balance">Deja de pagarle a freelancers por cada&nbsp;reel. <span style="color:var(--g)">Tus agentes los hacen por&nbsp;ti</span></h1>
+    <p>Abres Claude el lunes y los reels de todos tus clientes ya están listos. Tú solo apruebas.</p>
   </div>
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline preload="metadata"></video>
