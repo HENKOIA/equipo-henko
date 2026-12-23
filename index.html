@@ -80,6 +80,7 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .vvel{display:flex;gap:6px;justify-content:center;align-items:center;margin:12px auto 0;font-size:13px;color:var(--mut)}.vvel span{margin-right:4px}.vvel button{background:transparent;border:1px solid #2a3d50;color:#cfd8e3;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.vvel button.on{background:var(--g);border-color:var(--g);color:#06140a}
 .vbox .marco{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2a3d50;background:#000;aspect-ratio:9/16;box-shadow:0 30px 80px #0009,0 0 60px #4cd13722}
 .vbox video{width:100%;height:100%;display:block;object-fit:cover}
+.vsnd{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;border:0;border-radius:999px;background:#51CA3B;color:#041004;font:800 15px/1 Inter,system-ui,sans-serif;padding:12px 18px;box-shadow:0 6px 24px #0008;cursor:pointer;white-space:nowrap;animation:late 1.6s ease-in-out infinite}.vsnd b{margin-right:4px}@keyframes late{50%{transform:translateX(-50%) scale(1.06)}}@media (prefers-reduced-motion:reduce){.vsnd{animation:none}}
 .vplay{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#0000 45%,#000a);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 17px/1.2 Inter,system-ui,sans-serif}
 .vplay i{width:84px;height:84px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 0 0 10px #4cd13733}
 .vplay i::before{content:"";margin-left:6px;border-left:26px solid #041004;border-top:17px solid transparent;border-bottom:17px solid transparent}
@@ -388,11 +389,12 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <p>Abres Claude el lunes y los reels de todos tus clientes ya están listos. Tú solo apruebas.</p>
   </div>
   <div id="video" class="vbox">
-    <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline preload="metadata"></video>
+    <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline muted preload="auto"></video>
+      <button class="vsnd" id="vsnd" type="button" hidden><b>🔊</b> Toca para activar el sonido</button>
       <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
     <div class="vvel" id="vvel" role="group" aria-label="Velocidad del video"><span>Velocidad</span><button type="button" data-r="1.1" class="on">1.1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button></div>
     <div class="vbar si-no-vio"><i id="vbar"></i></div>
-    <p class="vmsg si-no-vio" id="vmsg">Míralo completo: al final se abre todo lo que incluye y la oferta del grupo de enero.</p>
+    <p class="vmsg si-no-vio" id="vmsg">En 1 minuto se abre todo lo que incluye y la oferta del grupo de enero.</p>
   </div>
   <div id="oferta" class="oferta si-vio" tabindex="-1">
     <div class="ct" id="ct"><b class="t">El grupo de enero cierra en</b>
@@ -746,7 +748,7 @@ $('faqList').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p
 // Bono de USD 10: Calendario de 30 días. Producto aparte en Whop «Tu equipo de agentes + Calendario · Henko», plan USD 37 oculto.
 const CHECKOUT_PACK = 'https://whop.com/checkout/plan_QGAKchrTSzTcp/';
 const CIERRE = Date.parse('2026-12-31T23:59:59-05:00'); // cierre real del grupo de enero: no se reinicia por visita
-const SE_ABRE = 136; // 75 % del video (181,3 s), pedido de Seba 22 dic
+const SE_ABRE = 60; // 23 dic: solo 1 de 8 llegaba al 75 %; Seba aprobó abrir antes (antes 136)
 const previa = document.documentElement.hasAttribute('data-previa'); // solo en la copia de vista previa
 const pack = $('pack'), conPack = () => pack.checked && Date.now() < CIERRE;
 const pinta = () => document.querySelectorAll('[data-total]').forEach(e => e.textContent = conPack() ? 'USD 37' : 'USD 27');
@@ -807,6 +809,8 @@ if (tic()) { const t = setInterval(() => tic() || clearInterval(t), 1000); }
   }));
 }
 // video: la oferta se abre al llegar al final, sin poder adelantar
+const ev = (n, d) => { try { window.fbq && fbq('trackCustom', n, d || {}); } catch {} };
+const hitos = new Set(); let dioPlay = false;
 const v = $('vsl'), bp = $('vplay');
 v.defaultPlaybackRate = v.playbackRate = 1.1; v.preservesPitch = true;
 v.addEventListener('loadedmetadata', () => { if (v.playbackRate < 1.1) v.playbackRate = 1.1; });
@@ -818,7 +822,17 @@ const abre = baja => {
   if (baja) $('oferta').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'});
 };
 let tope = 0;
-bp.addEventListener('click', () => v.paused ? v.play().catch(() => {}) : v.pause());
+const sn = $('vsnd');
+const conSonido = () => { // primer toque: arranca de cero con sonido
+  sn.hidden = true; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); ev('VSL_Sonido');
+};
+sn.addEventListener('click', conSonido);
+bp.addEventListener('click', () => { if (v.muted && !v.paused) return conSonido(); v.paused ? v.play().catch(() => {}) : v.pause(); });
+// arranca solo, sin sonido (subtítulos quemados); si el navegador lo bloquea queda el botón de play
+v.muted = true;
+if (!vista()) v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { v.muted = false; });
+// si en 75 s con la pestaña visible no llegó, se abre igual (sin saltar)
+let enPag = 0; const espera = setInterval(() => { if (document.body.classList.contains('vio')) return clearInterval(espera); if (!document.hidden && ++enPag >= 75) { abre(false); try { window.fbq && fbq('trackCustom','Oferta_Abierta',{por:'tiempo'}); } catch {} clearInterval(espera); } }, 1000);
 v.addEventListener('play', () => { bp.classList.add('anda'); bp.setAttribute('aria-label', 'Pausar el video'); });
 v.addEventListener('pause', () => { bp.classList.remove('anda'); $('vtxt').textContent = 'Seguir viendo'; bp.setAttribute('aria-label', 'Seguir viendo el video'); });
 v.addEventListener('seeking', () => { if (!document.body.classList.contains('vio') && v.currentTime > tope + 1.5) v.currentTime = tope; });
@@ -836,12 +850,11 @@ document.querySelectorAll('#vvel button').forEach(x => x.addEventListener('click
 }));
 v.addEventListener('ratechange', () => { if (v.playbackRate > 1.5) v.playbackRate = 1.5; });
 // embudo del video: cuántos le dan play y hasta dónde miran
-const ev = (n, d) => { try { window.fbq && fbq('trackCustom', n, d || {}); } catch {} };
-const hitos = new Set(); let dioPlay = false;
-v.addEventListener('play', () => { if (!dioPlay) { dioPlay = true; ev('VSL_Play'); } });
+
+v.addEventListener('play', () => { if (!dioPlay && !v.muted) { dioPlay = true; ev('VSL_Play'); } });
 v.addEventListener('timeupdate', () => {
   const pc = v.duration ? v.currentTime / v.duration * 100 : 0;
-  for (const h of [25, 50, 75, 95]) if (pc >= h && !hitos.has(h)) { hitos.add(h); ev('VSL_' + h, {velocidad: v.playbackRate}); }
+  for (const h of [25, 50, 75, 95]) if (pc >= h && !hitos.has(h)) { hitos.add(h); ev('VSL_' + h, {velocidad: v.playbackRate, sonido: !v.muted}); }
 });
 v.addEventListener('ended', () => { if (tope >= SE_ABRE - 3) abre(true); });
 v.addEventListener('error', () => abre(false)); // si el video no carga, nadie queda sin poder comprar
