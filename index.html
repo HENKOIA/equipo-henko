@@ -388,6 +388,20 @@ footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid va
 .pm .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:48px;border-radius:14px;background:transparent;border:1px solid #25d36677;color:#dff7e6;font-weight:700;font-size:15px;text-decoration:none}
 .pm .wa svg{width:18px;height:18px;fill:#25d366}
 .pm .pagos{text-align:center;color:#7d8894;font-size:12px;margin:12px 0 0}
+
+#ciclo h2{text-align:center;max-width:760px;margin-left:auto;margin-right:auto;text-wrap:balance}#ciclo>.wrap>p{text-align:center}
+.ciclo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;max-width:980px;margin:0 auto}
+.ciclo .paso{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.ciclo .paso b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--g);color:#06140a;font-family:"Space Grotesk";font-size:18px;margin-bottom:12px}
+.ciclo .paso h3{margin-bottom:8px}.ciclo .paso p{color:var(--mut);margin:0;font-size:15.5px;line-height:1.45}
+.sin{list-style:none;padding:0;margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sin li{font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:#4cd1371a;border:1px solid #4cd13755;color:var(--ink)}
+.sin li:before{content:"✓ ";color:var(--g)}
+@media(max-width:760px){.ciclo{grid-template-columns:1fr}}
+
+html[data-var="a"] .solo-bc{display:none!important}
+.hero h1.largo{font-size:clamp(32px,4.6vw,54px)}
+@media(max-width:600px){.hero .head h1.largo{font-size:30px}}
 </style>
 <!-- Meta Pixel: Henko Equipo de agentes (4675389386060848) -->
 <script>
@@ -436,10 +450,30 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <main>
 <section class="hero"><div class="wrap">
   <div class="head c">
-    <span class="tag">Para agencias y freelancers de contenido</span>
-    <h1 style="text-wrap:balance">Toma todos los clientes que hoy rechazas y <span style="color:var(--g)">factura más con tu&nbsp;agencia</span></h1>
-    <p>Tu equipo de agentes hace el guion, el clon, la edición, la publicación y las campañas de cada cliente. Tú solo apruebas.</p>
-    <p class="prueba">Más de 200 empresas en Latinoamérica trabajan con Henko · Garantía de 7 días</p>
+    <span class="tag" id="htag">Para agencias y freelancers que ya tienen al menos un cliente</span>
+    <h1 id="h1" style="text-wrap:balance">Atiende a todos tus clientes <span style="color:var(--g)">sin contratar a&nbsp;nadie</span></h1>
+    <p id="hsub">Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.</p>
+    <p class="prueba">Más de 200 empresas en Latinoamérica trabajan con Henko · 30 reels en 30 días o te devolvemos el dinero</p>
+<script>
+/* Test A/B/C de promesa (23 dic). A = original · B = escena del lunes · C = agencia de 10 personas. Fijo por visitante. */
+(function(){
+  var V=['a','b','c'], q=new URLSearchParams(location.search).get('v'), v;
+  try{ v=localStorage.getItem('henko_var'); }catch(e){}
+  if(V.indexOf(q)>-1) v=q; else if(V.indexOf(v)<0) v=V[Math.floor(Math.random()*3)];
+  try{ localStorage.setItem('henko_var',v); }catch(e){}
+  window.HENKO_VAR=v; document.documentElement.setAttribute('data-var',v);
+  var G='<span style="color:var(--g)">', T={
+    a:['Para agencias y freelancers de contenido','Atiende a todos tus clientes '+G+'sin contratar a&nbsp;nadie</span>','Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.'],
+    b:['Para agencias y freelancers que ya tienen al menos un cliente','Abre tu Claude el lunes y encuentra los reels de todos tus clientes listos '+G+'y tus anuncios consiguiendo los&nbsp;próximos</span>','Un agente arma tus creativos, otro lanza tus anuncios para atraer clientes y el resto les entrega el servicio. Sin saber editar, sin saber de campañas y sin contratar a nadie.'],
+    c:['Para agencias y freelancers que ya tienen al menos un cliente','Factura como una agencia de 10 personas '+G+'trabajando&nbsp;solo</span>','Un agente arma tus creativos, otro lanza tus anuncios para atraer clientes y el resto les entrega el servicio. Sin saber editar, sin saber de campañas y sin contratar a nadie.']
+  }[v];
+  document.getElementById('htag').textContent=T[0]; document.getElementById('h1').innerHTML=T[1]; document.getElementById('hsub').textContent=T[2];
+  if(v==='b') document.getElementById('h1').classList.add('largo');
+  try{ window.clarity && clarity('set','variante',v); }catch(e){}
+  try{ window.fbq && fbq('trackCustom','Variante',{variante:v}); }catch(e){}
+})();
+</script>
+
   </div>
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline muted preload="auto"></video>
@@ -462,6 +496,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   </div>
 </div></section>
 
+<section id="ciclo" class="solo-bc"><div class="wrap c">
+  <h2>El mismo sistema que atiende a tus clientes te trae los próximos</h2>
+  <p style="color:var(--mut);max-width:640px;margin:0 auto 28px">Es lo que hacemos en Henko todos los días.</p>
+  <div class="ciclo">
+    <div class="paso"><b>1</b><h3>Atraes clientes</h3><p>Un agente te arma los creativos y otro sube tus propios anuncios de Meta. Tú solo apruebas.</p></div>
+    <div class="paso"><b>2</b><h3>Les vendes lo mismo</h3><p>Les ofreces contenido y anuncios hechos por tu equipo de agentes, con la propuesta y el guion de venta incluidos.</p></div>
+    <div class="paso"><b>3</b><h3>Se los entregas en automático</h3><p>Guion, clon, edición, publicación y campañas de cada cliente, sin editores ni contrataciones.</p></div>
+  </div>
+  <ul class="sin"><li>Sin saber editar</li><li>Sin saber de campañas</li><li>Sin contratar a nadie</li><li>Con garantía</li></ul>
+</div></section>
 <section id="antes"><div class="wrap c">
   <h2>Así sale del clon. Así lo entregan los agentes</h2>
   <p>El mismo video, antes y después. Nadie abrió un editor.</p>
@@ -825,8 +869,8 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
     if (!a.hasAttribute('data-directo')) { e.preventDefault(); abrePaso(false); return; }
     a.href = conPack() ? CHECKOUT_PACK : CHECKOUT;
     try { localStorage.setItem('henko_valor', conPack() ? '37' : '27'); } catch (_) {}
-    if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD'});
-    try { if (window.clarity) { clarity('event', 'Checkout_click'); clarity('set', 'checkout', 'si'); clarity('upgrade', 'checkout'); } } catch (_) {}
+    if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD',variante:window.HENKO_VAR});
+    try { if (window.clarity) { clarity('event', 'Checkout_click'); clarity('event', 'Checkout_click_' + window.HENKO_VAR); clarity('set', 'checkout', 'si'); clarity('upgrade', 'checkout'); } } catch (_) {}
   });
 }
 
@@ -837,8 +881,8 @@ const abrePaso = regreso => {
   $('pms').textContent = regreso ? 'Escríbele a Seba por WhatsApp y te responde, o retoma el pago cuando quieras.' : 'Revisa antes de pasar al pago seguro.';
   const c = document.querySelector('[data-mxcuotas]'); if (c) c.textContent = MX ? (conPack() ? '≈ 758 MXN · o 3 cuotas de ~267' : '≈ 553 MXN · o 3 cuotas de ~195') : '';
   pinta(); pm.hidden = false; document.body.style.overflow = 'hidden';
-  try { window.fbq && fbq('trackCustom', regreso ? 'Regreso_sin_compra' : 'Paso_previo'); } catch {}
-  try { window.clarity && clarity('event', regreso ? 'Regreso_sin_compra' : 'Paso_previo'); } catch {}
+  try { window.fbq && fbq('trackCustom', regreso ? 'Regreso_sin_compra' : 'Paso_previo', {variante: window.HENKO_VAR}); } catch {}
+  try { window.clarity && clarity('event', (regreso ? 'Regreso_sin_compra_' : 'Paso_previo_') + window.HENKO_VAR); } catch {}
 };
 const cierraPaso = () => { pm.hidden = true; document.body.style.overflow = ''; };
 pm.addEventListener('click', e => { if (e.target === pm || e.target.hasAttribute('data-cierra')) cierraPaso(); });
@@ -873,7 +917,7 @@ const CALENDLY_LLAMADA = '';
   const k = 'henko_compra_' + (pid || 'ok');
   if (localStorage.getItem(k)) return;
   localStorage.setItem(k, '1');
-  if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:(q.get('pack') === '1' || localStorage.getItem('henko_valor') === '37') ? 37 : 27, currency:'USD'}, pid ? {eventID: pid} : undefined);
+  if (window.fbq) fbq('track', 'Purchase', {content_name:'Equipo de agentes', value:(q.get('pack') === '1' || localStorage.getItem('henko_valor') === '37') ? 37 : 27, currency:'USD', variante:window.HENKO_VAR}, pid ? {eventID: pid} : undefined);
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
   d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal. El agente instalador deja todo listo en minutos.</p>' + (CHECKOUT_LLAMADA ? '<hr style="margin:18px 0;border:0;border-top:1px solid #ddd"><p style="font-weight:700;margin:0 0 6px">¿Quieres salir hoy con tus 3 primeros clientes funcionando?</p><p style="margin:0 0 14px;font-size:14px">Lo configuramos juntos en una llamada 1-1 de una hora: cargamos el contexto de cada cliente y salen los primeros guiones y el calendario del mes. Hay 10 cupos.</p><a href="' + CHECKOUT_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Quiero mi llamada 1-1 · USD 47</a><a href="#" onclick="this.closest(\'div[style*=fixed]\').remove();return false" style="display:block;margin-top:10px;color:#666;font-size:13px">No, gracias</a>' : '') + '</div>';
