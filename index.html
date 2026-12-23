@@ -365,19 +365,29 @@ footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid va
 @media(max-width:700px){.pt{grid-template-columns:1fr}}
 
 /* paso previo al pago y regreso sin comprar */
-.pm{position:fixed;inset:0;z-index:9000;background:rgba(3,6,9,.9);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.pm{position:fixed;inset:0;z-index:9000;background:rgba(2,5,8,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
 .pm[hidden]{display:none}
-.pm .caja{background:#0d1520;border:1px solid #2a3d50;border-radius:22px 22px 0 0;max-width:460px;width:100%;padding:22px 20px 26px;color:#fff;max-height:92vh;overflow:auto;opacity:1}
-@media(min-width:700px){.pm{align-items:center}.pm .caja{border-radius:22px}}
-.pm h3{font-size:22px;margin:0 0 4px}.pm .sub{color:#b8c7d6;font-size:15px;margin:0 0 14px}
-.pm ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}.pm li{font-size:15px;line-height:1.35;padding-left:26px;position:relative}.pm li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
-.pm .precio{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #22324a;padding-top:12px;margin-bottom:12px}.pm .precio b{font-size:26px;color:var(--g)}.pm .precio small{color:#b8c7d6;font-size:13px;text-align:right}
-.pm .gar{background:#4cd1371a;border:1px solid #4cd13755;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
-.pm .ir{display:block;text-align:center;background:var(--g);color:#08140a;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
-.pm .wa{display:block;text-align:center;margin-top:10px;color:#fff;border:1px solid #2a3d50;border-radius:14px;padding:12px;text-decoration:none;font-weight:700;font-size:15px}
-.pm .pagos{text-align:center;color:#8fa3b8;font-size:12px;margin-top:10px}
-.pm .x{position:absolute;right:14px;top:10px;background:none;border:0;color:#8fa3b8;font-size:26px;cursor:pointer}
-.pm .caja{position:relative}
+.pm .caja{position:relative;width:100%;max-width:460px;max-height:94vh;overflow:auto;background:linear-gradient(180deg,#12301c 0,#0d1520 150px);border:1px solid #2f5a3a;border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px 18px;color:var(--ink);box-shadow:0 -20px 60px #000c}
+@media(min-width:700px){.pm{align-items:center}.pm .caja{border-radius:24px;border-bottom:1px solid #2f5a3a}}
+.pm .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#ffffff14;border:0;color:#cfd8e1;font-size:22px;line-height:1;cursor:pointer}
+.pm .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--g);background:#4cd1371f;border:1px solid #4cd13755;border-radius:99px;padding:5px 11px;margin-bottom:10px}
+.pm h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:23px;line-height:1.1;margin:0 0 6px;padding-right:34px}
+.pm .sub{color:var(--mut);font-size:14px;line-height:1.4;margin:0 0 12px}
+.pm ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.pm li{display:flex;gap:12px;align-items:center;background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:7px 10px;font-size:14px;line-height:1.3;color:var(--s)}
+.pm li i{flex:none;width:28px;height:28px;font-size:15px;border-radius:10px;background:#4cd1371f;display:grid;place-items:center;font-style:normal;font-size:17px}
+.pm li b{color:var(--ink)}
+.pm .precio{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0a1118;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.pm .precio .l{font-size:13px;color:var(--mut);line-height:1.3}.pm .precio .l s{display:block;font-size:15px;color:#7d8894}
+.pm .precio .r{text-align:right}.pm .precio .r b{display:block;font-family:"Space Grotesk";font-size:30px;line-height:1;color:var(--ink)}.pm .precio .r small{display:block;font-size:12.5px;color:var(--g);margin-top:5px;font-weight:700}
+.pm .gar{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--s);margin:0 2px 12px}.pm .gar span:first-child{font-size:18px;line-height:1}
+.pm .ir{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#5fe04a,#3fb82c);color:#04130a;font-weight:800;font-size:18px;min-height:58px;border-radius:16px;text-decoration:none;box-shadow:0 12px 34px #4cd13755,inset 0 1px 0 #ffffff55;animation:pmlate 2.4s ease-in-out infinite}
+.pm .ir small{font-size:12px;font-weight:700;opacity:.75;margin-top:2px}
+@keyframes pmlate{0%,100%{box-shadow:0 12px 34px #4cd13755,inset 0 1px 0 #ffffff55}50%{box-shadow:0 12px 44px #4cd13799,inset 0 1px 0 #ffffff55}}
+@media (prefers-reduced-motion:reduce){.pm .ir{animation:none}}
+.pm .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:48px;border-radius:14px;background:transparent;border:1px solid #25d36677;color:#dff7e6;font-weight:700;font-size:15px;text-decoration:none}
+.pm .wa svg{width:18px;height:18px;fill:#25d366}
+.pm .pagos{text-align:center;color:#7d8894;font-size:12px;margin:12px 0 0}
 </style>
 <!-- Meta Pixel: Henko Equipo de agentes (4675389386060848) -->
 <script>
@@ -395,20 +405,19 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 <div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmt">
   <div class="caja">
     <button class="x" type="button" data-cierra aria-label="Cerrar">×</button>
+    <span class="chip">✓ Grupo de enero · acceso inmediato</span>
     <h3 id="pmt">Esto es lo que te llevas hoy</h3>
     <p class="sub" id="pms">Revisa antes de pasar al pago seguro.</p>
     <ul>
-      <li><b>8 agentes dentro de tu Claude</b>: guion, clon, edición, publicación y campañas de cada cliente</li>
-      <li><b>Agente instalador</b>: queda listo en minutos, sin programar</li>
-      <li><b>Más de 75 skills extra</b> y kit para crear tu clon</li>
-      <li><b>Llamada grupal en vivo con Seba</b> en enero</li>
-      <li><b>3 bonos del grupo de enero</b></li>
+      <li><i>🤖</i><span><b>8 agentes dentro de tu Claude</b>: guion, clon, edición, publicación y campañas de cada cliente</span></li>
+      <li><i>⚡</i><span><b>Agente instalador</b>: queda listo en minutos, sin programar</span></li>
+      <li><i>🧰</i><span><b>Más de 75 skills extra</b> y kit para crear tu clon</span></li>
+      <li><i>🎁</i><span><b>Llamada grupal en vivo con Seba</b> en enero + <b>3 bonos</b></span></li>
     </ul>
-    <div class="precio"><span>Pago único</span><span style="text-align:right"><b data-total>USD 27</b><br><small data-mxcuotas></small></span></div>
-    <div class="gar">🛡️ <b>Garantía doble:</b> 7 días sin preguntas, y si en 30 días no tienes 30 reels listos para un cliente, te devolvemos el dinero.</div>
-    <a class="ir" id="pmir" href="#" data-checkout data-directo>Continuar al pago seguro →</a>
-    <a class="wa" id="pmwa" href="https://wa.me/529841467174?text=Hola%20Seba%2C%20tengo%20una%20duda%20sobre%20el%20equipo%20de%20agentes" target="_blank" rel="noopener">💬 Tengo una duda: escribir a Seba por WhatsApp</a>
-    <p class="pagos">Tarjeta, Apple Pay, Google Pay, 3 cuotas, SPEI u OXXO</p>
+    <div class="precio"><div class="l">Pago único<br>sin suscripción</div><div class="r"><b data-total-big>USD 27</b><small data-mxcuotas></small></div></div>
+    <div class="gar"><span>🛡️</span><span><b>Garantía doble:</b> 7 días sin preguntas, y si en 30 días no tienes 30 reels listos para un cliente, te devolvemos el dinero.</span></div>
+    <a class="ir" id="pmir" href="#" data-checkout data-directo>Continuar al pago seguro<small>Tarjeta, Apple Pay, Google Pay, cuotas, SPEI u OXXO</small></a>
+    <a class="wa" id="pmwa" href="https://wa.me/529841467174?text=Hola%20Seba%2C%20tengo%20una%20duda%20sobre%20el%20equipo%20de%20agentes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>¿Dudas? Escríbele a Seba por WhatsApp</a>
   </div>
 </div>
 <script>
@@ -428,8 +437,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <section class="hero"><div class="wrap">
   <div class="head c">
     <span class="tag">Para agencias y freelancers de contenido</span>
-    <h1 style="text-wrap:balance">Atiende a todos tus clientes <span style="color:var(--g)">sin contratar a&nbsp;nadie</span></h1>
-    <p>Guion, clon, edición, publicación y campañas de cada cliente. Tú solo apruebas.</p>
+    <h1 style="text-wrap:balance">Toma todos los clientes que hoy rechazas y <span style="color:var(--g)">factura más con tu&nbsp;agencia</span></h1>
+    <p>Tu equipo de agentes hace el guion, el clon, la edición, la publicación y las campañas de cada cliente. Tú solo apruebas.</p>
     <p class="prueba">Más de 200 empresas en Latinoamérica trabajan con Henko · Garantía de 7 días</p>
   </div>
   <div id="video" class="vbox">
@@ -802,7 +811,7 @@ const MXN = {27: {total: '553', cuota: '195'}, 37: {total: '758', cuota: '267'}}
 const pinta = () => {
   const v = conPack() ? 37 : 27;
   document.querySelectorAll('[data-total]').forEach(e => e.textContent = MX ? `USD ${v} · ≈ ${MXN[v].total} MXN` : `USD ${v}`);
-  const big = document.querySelector('[data-total-big]'); if (big) big.textContent = `USD ${v}`;
+  document.querySelectorAll('[data-total-big]').forEach(e => e.textContent = `USD ${v}`);
   const mx = document.querySelector('[data-mx]');
   if (mx && MX) { mx.hidden = false; mx.textContent = `≈ ${MXN[v].total} MXN · o 3 cuotas de ~${MXN[v].cuota} MXN con tarjeta`; }
 };
@@ -826,7 +835,7 @@ const pm = $('pm'), pmir = $('pmir');
 const abrePaso = regreso => {
   $('pmt').textContent = regreso ? '¿Te quedó alguna duda?' : 'Esto es lo que te llevas hoy';
   $('pms').textContent = regreso ? 'Escríbele a Seba por WhatsApp y te responde, o retoma el pago cuando quieras.' : 'Revisa antes de pasar al pago seguro.';
-  const c = document.querySelector('[data-mxcuotas]'); if (c) c.textContent = MX ? (conPack() ? 'o 3 cuotas de ~267 MXN' : 'o 3 cuotas de ~195 MXN') : '';
+  const c = document.querySelector('[data-mxcuotas]'); if (c) c.textContent = MX ? (conPack() ? '≈ 758 MXN · o 3 cuotas de ~267' : '≈ 553 MXN · o 3 cuotas de ~195') : '';
   pinta(); pm.hidden = false; document.body.style.overflow = 'hidden';
   try { window.fbq && fbq('trackCustom', regreso ? 'Regreso_sin_compra' : 'Paso_previo'); } catch {}
   try { window.clarity && clarity('event', regreso ? 'Regreso_sin_compra' : 'Paso_previo'); } catch {}
