@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agencia IA 360 · Henko</title>
 <meta name="claude:search" content="Landing de venta de Agencia IA 360 de Henko: un equipo de agentes de inteligencia artificial para agencias de contenido. Arriba un video vertical; al terminarlo se abre la oferta con contador y pack extra. Después, panel 3D interactivo con robots, stack de agentes, bonos, garantía y preguntas frecuentes. Estilo oscuro tech con verde.">
-<meta name="description" content="Tu equipo de agentes que produce reels para cada cliente, instalado en tu Claude.">
+<meta name="description" content="Tu agencia entera dentro de Claude: guion, clon, edición, publicación automática y campañas de Meta de cada cliente. Tú solo apruebas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <!-- META PIXEL: pegar aquí el código base del píxel (PageView + ViewContent). Pendiente: Seba crea el píxel. -->
@@ -87,6 +87,7 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .vplay:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .vplay.anda{opacity:0}.vplay.anda:focus-visible{opacity:1}
 .vbar{height:6px;border-radius:99px;background:#1b2836;margin:14px 0 8px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--g)}
+.flujo{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:14px auto 0;max-width:640px}.flujo li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(81,202,59,.12);border:1px solid rgba(81,202,59,.45);color:#fff}.flujo span{font-size:15px}
 .vmsg{text-align:center;font-size:15px;color:var(--mut);margin:0;min-height:24px}
 .hero .head.c{margin-left:auto;margin-right:auto;text-align:center}
 .oferta{max-width:560px;margin:26px auto 0;border:1.5px solid var(--g);border-radius:22px;padding:26px 22px;background:linear-gradient(160deg,#143020,#0d1a12);text-align:center;box-shadow:0 0 70px #4cd13722}
@@ -385,8 +386,9 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 <section class="hero"><div class="wrap">
   <div class="head c">
     <span class="tag">Para agencias, community managers y freelancers de contenido</span>
-    <h1 style="text-wrap:balance">Deja de pagarle a freelancers por cada&nbsp;reel. <span style="color:var(--g)">Tus agentes los hacen por&nbsp;ti</span></h1>
-    <p>Abres Claude el lunes y los reels de todos tus clientes ya están listos. Tú solo apruebas.</p>
+    <h1 style="text-wrap:balance">Atiende a todos tus clientes <span style="color:var(--g)">sin contratar a&nbsp;nadie</span></h1>
+    <p>Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.</p>
+    <ul class="flujo"><li><span>✍️</span>Guion</li><li><span>🧑</span>Clon</li><li><span>✂️</span>Edición</li><li><span>📤</span>Publicación automática</li><li><span>📣</span>Campañas de Meta</li></ul>
   </div>
   <div id="video" class="vbox">
     <div class="marco"><video id="vsl" src="media/vsl.mp4" poster="media/vsl.jpg" playsinline muted preload="auto"></video>
@@ -394,7 +396,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
       <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
     <div class="vvel" id="vvel" role="group" aria-label="Velocidad del video"><span>Velocidad</span><button type="button" data-r="1.1" class="on">1.1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button></div>
     <div class="vbar si-no-vio"><i id="vbar"></i></div>
-    <p class="vmsg si-no-vio" id="vmsg">En 1 minuto se abre todo lo que incluye y la oferta del grupo de enero.</p>
+    <p class="vmsg si-no-vio" id="vmsg"></p>
   </div>
   <div id="oferta" class="oferta si-vio" tabindex="-1">
     <div class="ct" id="ct"><b class="t">El grupo de enero cierra en</b>
@@ -514,7 +516,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 
 <section><div class="wrap">
   <h2>Tú apruebas dos veces. Los agentes hacen el resto</h2>
-  <p>Así sale cada reel de cada cliente. Tú solo intervienes en los dos pasos verdes.</p>
+  <p>Así sale el contenido de cada cliente, de la idea a publicado. Tú solo intervienes en los dos pasos verdes.</p>
   <div class="pipe">
     <div class="st"><span class="dot">1</span>
       <h4>Cargas el contexto</h4><div class="who">Tú · una sola vez por cliente</div>
@@ -566,7 +568,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
   <h2>Lo que crees que tienes que aprender, y lo que haces de verdad</h2>
   <div class="vs">
     <div class="vsA"><b class="vsT">Lo que crees</b>
-      <ul><li><span>🎥</span>Grabar mejor</li><li><span>✂️</span>Editar</li><li><span>✍️</span>Escribir guiones</li><li><span>🎵</span>Elegir música</li><li><span>📤</span>Subir a cada cuenta</li></ul>
+      <ul><li><span>🎥</span>Grabar mejor</li><li><span>✂️</span>Editar</li><li><span>✍️</span>Escribir guiones</li><li><span>📤</span>Publicar en cada cuenta</li><li><span>📣</span>Armar las campañas</li></ul>
       <p class="vsX">× cada cliente</p></div>
     <div class="vsB"><b class="vsT">Lo que haces</b>
       <ol><li><span>1</span>Le das el contexto del cliente</li><li><span>2</span>Apruebas</li></ol>
@@ -575,11 +577,11 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 </div></section>
 
 <section><div class="wrap">
-  <h2>Tres maneras de sacar los reels de tus clientes</h2>
-  <p>Hacerlo todo tú te agota. Pagarle a otros por cada pieza te come el margen. Hay una tercera.</p>
+  <h2>Tres maneras de atender a tus clientes</h2>
+  <p>Hacerlo todo tú te agota. Pagarle a otros te come el margen. Hay una tercera.</p>
   <div class="tres">
     <div><h3>Lo haces todo tú</h3><dl><dt>Quién hace el trabajo</dt><dd>Tú: guion, edición, publicación y campañas</dd><dt>Cada cliente nuevo</dt><dd>Más noches y fines de semana</dd><dt>Lo que te queda</dt><dd>Plata, pero no tiempo para crecer</dd></dl></div>
-    <div><h3>Le pagas a freelancers por pieza</h3><dl><dt>Quién hace el trabajo</dt><dd>Editores y guionistas que cobran por video</dd><dt>Cada cliente nuevo</dt><dd>Más piezas que pagar, más correcciones y más esperas</dd><dt>Lo que te queda</dt><dd>Un margen cada vez más chico</dd></dl></div>
+    <div><h3>Le pagas a freelancers</h3><dl><dt>Quién hace el trabajo</dt><dd>Guionistas, editores y un trafficker que cobran por pieza o por mes</dd><dt>Cada cliente nuevo</dt><dd>Más piezas que pagar, más correcciones y más esperas</dd><dt>Lo que te queda</dt><dd>Un margen cada vez más chico</dd></dl></div>
     <div class="us"><h3>Tu equipo de agentes</h3><dl><dt>Quién hace el trabajo</dt><dd>Ocho puestos dentro de tu Claude. Tú apruebas</dd><dt>Cada cliente nuevo</dt><dd>Un contexto nuevo. Nadie más que pagar</dd><dt>Lo que te cuesta</dt><dd><strong class="si-vio">USD 27</strong>Un solo pago, con una llamada grupal en vivo para dejarlo andando</dd></dl></div>
   </div>
 </div></section>
@@ -593,7 +595,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 
 <section><div class="wrap">
   <h2>Y además: el resto de tu agencia, también con agentes</h2>
-  <p>Producir los reels es la mitad. Estos bonos resuelven las tres cosas que frenan a una agencia cuando empieza a crecer.</p>
+  <p>Producir, publicar y pautar es la mitad. Estos bonos resuelven las tres cosas que frenan a una agencia cuando empieza a crecer.</p>
 
   <div class="bx">
     <div class="bt"><small>BONO 1 · SOLO GRUPO DE ENERO</small>
@@ -673,7 +675,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
   <h2>Es para ti si…</h2>
   <div class="pt">
     <div class="si"><b>Sí es para ti si</b><ul>
-      <li><span>✓</span>Le pagas por pieza a editores o guionistas y se te va el margen</li>
+      <li><span>✓</span>Le pagas a editores, guionistas o un trafficker y se te va el margen</li>
       <li><span>✓</span>Haces todo tú y ya no das abasto con un cliente más</li>
       <li><span>✓</span>Eres community manager o freelancer y quieres sumar clientes sin sumar gente</li>
       <li><span>✓</span>Tienes una agencia chica y cada cliente nuevo te pide otra contratación</li></ul></div>
@@ -706,7 +708,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 <section class="final"><div class="wrap">
   <h2>Arma hoy tu equipo de agentes</h2>
   <p>Ocho puestos instalados en tu Claude, más de 75 skills extra, el kit para vender clones, la demo de WhatsApp por 30 días y una llamada grupal en vivo.</p>
-  <a class="btn big si-no-vio" href="#video"><span class="t">Ver el video</span><span class="sub">Al final se abre la oferta</span></a>
+  <a class="btn big si-no-vio" href="#video"><span class="t">Ver el video</span><span class="sub">3 minutos</span></a>
   <a class="btn big si-vio" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · acceso inmediato</span></a>
   <div style="display:flex;justify-content:center"><div class="trust"><span>Garantía de 7 días</span><span>30 reels en 30 días o te devolvemos el dinero</span><span>Pago seguro</span></div></div>
 </div></section>
@@ -722,7 +724,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 const CHECKOUT = 'https://whop.com/checkout/plan_wX0Y7d6sv4wAC/'; // Whop: «Tu equipo de agentes · Henko», USD 27 pago único (plan oculto).
 
 const eq = [
-  ['El resultado', 'Reels diarios para cada cuenta, sin que tu cliente grabe'],
+  ['El resultado', 'Contenido, publicación y campañas de cada cliente, sin contratar a nadie'],
   ['Que funcione de verdad', 'Agentes ya entrenados, una llamada en vivo con Seba y doble garantía'],
   ['Rápido', 'El primer reel de un cliente sale en la llamada'],
   ['Sin esfuerzo', 'No editas, no grabas, no escribes: revisas y apruebas']
