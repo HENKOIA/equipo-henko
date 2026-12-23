@@ -780,6 +780,7 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
     a.href = conPack() ? CHECKOUT_PACK : CHECKOUT;
     try { localStorage.setItem('henko_valor', conPack() ? '37' : '27'); } catch (_) {}
     if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:conPack() ? 37 : 27,currency:'USD'});
+    try { if (window.clarity) { clarity('event', 'Checkout_click'); clarity('set', 'checkout', 'si'); clarity('upgrade', 'checkout'); } } catch (_) {}
   });
 }
 // Upsell llamada 1-1 (USD 47): vacío = no se muestra
