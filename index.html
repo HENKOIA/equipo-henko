@@ -314,7 +314,7 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .auth{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .auth .q{font-size:clamp(22px,2.6vw,30px);color:var(--ink);font-family:"Space Grotesk";line-height:1.25;flex:1 1 420px}
 .auth .who{color:var(--mut);font-size:15px;margin-top:12px;font-family:Inter}
-.auth .foto{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--g);box-shadow:0 0 40px #4cd13733}.auth .who img{height:22px;vertical-align:middle;margin-left:8px;opacity:.9}@media(max-width:620px){.auth{flex-direction:column;text-align:center}.auth .foto{width:120px;height:120px}}
+.auth .foto{width:min(440px,100%);aspect-ratio:3/2;height:auto;border-radius:18px;object-fit:cover;object-position:60% 40%;flex:0 1 440px;border:2px solid var(--g);box-shadow:0 0 40px #4cd13733}.auth .who img{height:22px;vertical-align:middle;margin-left:8px;opacity:.9}@media(max-width:620px){.auth{flex-direction:column;text-align:center}.auth .foto{width:100%;flex-basis:auto}}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -610,7 +610,7 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
 </div></section>
 
 <section><div class="wrap auth">
-  <img class="foto" src="media/seba.jpg" alt="Seba Domfrocht, fundador de Henko" loading="lazy">
+  <img class="foto" src="media/seba-tucuman.jpg" alt="Seba Domfrocht dando una charla en Tucumán" loading="lazy" width="1200" height="801">
   <div class="q">«Empecé igual que tú. Hoy, con estos sistemas, más de 200 empresas en Latinoamérica usan nuestros servicios.»<div class="who">Seba Domfrocht, fundador de Henko</div></div>
 </div></section>
 
