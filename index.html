@@ -830,7 +830,7 @@ sn.addEventListener('click', conSonido);
 bp.addEventListener('click', () => { if (v.muted && !v.paused) return conSonido(); v.paused ? v.play().catch(() => {}) : v.pause(); });
 // arranca solo, sin sonido (subtítulos quemados); si el navegador lo bloquea queda el botón de play
 v.muted = true;
-if (!vista()) v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { v.muted = false; });
+v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { v.muted = false; bp.hidden = false; });
 // si en 75 s con la pestaña visible no llegó, se abre igual (sin saltar)
 let enPag = 0; const espera = setInterval(() => { if (document.body.classList.contains('vio')) return clearInterval(espera); if (!document.hidden && ++enPag >= 75) { abre(false); try { window.fbq && fbq('trackCustom','Oferta_Abierta',{por:'tiempo'}); } catch {} clearInterval(espera); } }, 1000);
 v.addEventListener('play', () => { bp.classList.add('anda'); bp.setAttribute('aria-label', 'Pausar el video'); });
@@ -858,7 +858,7 @@ v.addEventListener('timeupdate', () => {
 });
 v.addEventListener('ended', () => { if (tope >= SE_ABRE - 3) abre(true); });
 v.addEventListener('error', () => abre(false)); // si el video no carga, nadie queda sin poder comprar
-if (vista()) abre(false);
+abre(false); // 23 dic: sin bloqueo, precio y oferta visibles desde el inicio (los que venden barato y directo no esconden la oferta)
 }
 </script>
 <script>
