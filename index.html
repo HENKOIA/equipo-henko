@@ -148,6 +148,7 @@ body.vio main > section:not(.hero){animation:sube .7s ease both}
 .price .old{font-size:15px;color:var(--mut)}
 .price .old s{font-size:30px;font-weight:800;color:#8a95a1;display:block;font-family:"Space Grotesk"}
 .price .now{border-color:var(--g);background:linear-gradient(135deg,#143020,#0f1c14)}
+.price .now .mxn{display:block;font-size:15px;font-weight:700;color:#e8f5ea;margin:-4px 0 12px}
 .price .now strong{font-size:52px;font-family:"Space Grotesk";color:var(--g);display:block;line-height:1;margin:6px 0 10px}
 /* bonus */
 .bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:30px}
@@ -512,7 +513,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     <div class="ex2"><div class="ic">🎥</div><div><h3>1 llamada grupal en vivo con Seba</h3><p>Tu equipo ya está andando: en la llamada sacamos juntos el primer reel de un cliente tuyo y resolvemos dudas. Queda grabada.</p></div></div>
   </div>
   <div class="price si-vio" id="comprar">
-    <div class="now">Precio de lanzamiento · grupo de enero<strong>USD 27</strong>
+    <div class="now">Precio de lanzamiento · grupo de enero<strong data-total-big>USD 27</strong><span class="mxn" data-mx hidden></span>
       <a class="btn big" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>USD 27</span> · acceso inmediato</span></a>
       <div class="trust"><span>Garantía de 7 días</span><span>30 reels en 30 días o te devolvemos el dinero</span><span>Pago seguro</span></div>
       <p class="note" style="margin-top:12px">Recibes los agentes apenas se confirma el pago, y la fecha de la llamada grupal te llega por correo. Después puede subir.</p>
@@ -759,8 +760,18 @@ const CIERRE = Date.parse('2026-12-31T23:59:59-05:00'); // cierre real del grupo
 const SE_ABRE = 60; // 23 dic: solo 1 de 8 llegaba al 75 %; Seba aprobó abrir antes (antes 136)
 const previa = document.documentElement.hasAttribute('data-previa'); // solo en la copia de vista previa
 const pack = $('pack'), conPack = () => pack.checked && Date.now() < CIERRE;
-const pinta = () => document.querySelectorAll('[data-total]').forEach(e => e.textContent = conPack() ? 'USD 37' : 'USD 27');
+// México: Whop cobra en pesos (1 USD ≈ 20,48 MXN al 23 dic). Mostrar los pesos antes para que el checkout no sorprenda.
+const MX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+const MXN = {27: {total: '553', cuota: '195'}, 37: {total: '758', cuota: '267'}};
+const pinta = () => {
+  const v = conPack() ? 37 : 27;
+  document.querySelectorAll('[data-total]').forEach(e => e.textContent = MX ? `USD ${v} · ≈ ${MXN[v].total} MXN` : `USD ${v}`);
+  const big = document.querySelector('[data-total-big]'); if (big) big.textContent = `USD ${v}`;
+  const mx = document.querySelector('[data-mx]');
+  if (mx && MX) { mx.hidden = false; mx.textContent = `≈ ${MXN[v].total} MXN · o 3 cuotas de ~${MXN[v].cuota} MXN con tarjeta`; }
+};
 pack.addEventListener('change', pinta);
+pinta();
 if (!CHECKOUT_PACK && !previa) $('suma').remove();
 for (const a of document.querySelectorAll('[data-checkout]')) {
   a.href = CHECKOUT;
