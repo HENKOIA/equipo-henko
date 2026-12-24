@@ -1180,7 +1180,7 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
 
 // Paso previo al pago: resumen + garantía + WhatsApp. Y si vuelve del pago sin comprar, otra vez con mensaje de ayuda.
 // Correo (obligatorio) y WhatsApp (opcional) antes de Whop: se guardan en la hoja «Henko · Interesados LT27» (Apps Script).
-const LEADS_URL = ''; // URL /exec de la app web de Apps Script. Vacío = no se envía (todo lo demás funciona igual).
+const LEADS_URL = 'https://script.google.com/macros/s/AKfycbwW46az2oCqvrg3Auxn-cub671AvpZbIpgqF25EdizF9qrWCEmr_qy8DX3i5jH6kKBD/exec'; // URL /exec de la app web de Apps Script. Vacío = no se envía (todo lo demás funciona igual).
 const pmCorreo = $('pmcorreo'), pmTel = $('pmtel'), pmErr = $('pmerr');
 const correoOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const precarga = () => { try { if (!pmCorreo.value) pmCorreo.value = localStorage.getItem('henko_correo') || ''; if (!pmTel.value) pmTel.value = localStorage.getItem('henko_tel') || ''; } catch {} };
