@@ -369,6 +369,7 @@ footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid va
 .pm[hidden]{display:none}
 .pm .caja{position:relative;width:100%;max-width:460px;max-height:94vh;overflow:auto;background:linear-gradient(180deg,#12301c 0,#0d1520 150px);border:1px solid #2f5a3a;border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px 18px;color:var(--ink);box-shadow:0 -20px 60px #000c}
 @media(min-width:700px){.pm{align-items:center}.pm .caja{border-radius:24px;border-bottom:1px solid #2f5a3a}}
+.pm .caja.pagando>:not(#pmpago):not(.x){display:none}#pmpago{padding-top:8px}#pmwhop{min-height:420px;background:#fff;border-radius:16px;overflow:hidden}.pmvolver{background:none;border:0;color:#9fb0c0;font:600 14px system-ui;cursor:pointer;padding:6px 0;margin-bottom:6px}.pmcarga{color:#9fb0c0;text-align:center;padding:60px 0}.pmotra{display:block;text-align:center;color:#7f93a6;font-size:13px;margin:12px 0 4px;text-decoration:underline}
 .pm .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#ffffff14;border:0;color:#cfd8e1;font-size:22px;line-height:1;cursor:pointer}
 .pm .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--g);background:#4cd1371f;border:1px solid #4cd13755;border-radius:99px;padding:5px 11px;margin-bottom:10px}
 .pm h3{font-family:"Space Grotesk",Inter,sans-serif;font-size:23px;line-height:1.1;margin:0 0 6px;padding-right:34px}
@@ -1176,8 +1177,32 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
     try { localStorage.setItem('henko_valor', conPack() ? '37' : '27'); } catch (_) {}
     if (window.fbq) fbq('track','InitiateCheckout',{content_name:'Equipo de agentes',value:497,currency:'MXN',variante:window.HENKO_VAR});
     try { if (window.clarity) { clarity('event', 'Checkout_click'); clarity('event', 'Checkout_click_' + window.HENKO_VAR); clarity('set', 'checkout', 'si'); clarity('upgrade', 'checkout'); } } catch (_) {}
+    if (a.id === 'pmir' && pagoAdentro(conPack() ? CHECKOUT_PACK : CHECKOUT, correo, a.href)) e.preventDefault();
   });
 }
+// Pago dentro de la landing con Whop Elements (24 dic): el pago se completa sin salir de la página.
+// Si el script de Whop no cargó, sigue el enlace normal a whop.com.
+const cargaWhop = () => { if (window.WhopElements || document.getElementById('whopjs')) return; const sc = document.createElement('script'); sc.id = 'whopjs'; sc.src = 'https://cdn.whop.com/elements/amber/elements.js'; sc.async = true; sc.setAttribute('data-whop-elements', ''); document.head.append(sc); };
+const pagoAdentro = (url, correo, enlace) => {
+  const plan = (url.match(/plan_[A-Za-z0-9]+/) || [])[0];
+  if (!plan || !window.WhopElements) return false;
+  const caja = document.querySelector('#pm .caja');
+  try {
+    caja.classList.add('pagando');
+    let box = $('pmpago');
+    if (!box) { box = document.createElement('div'); box.id = 'pmpago'; caja.append(box); }
+    box.innerHTML = '<button type="button" class="pmvolver">← Volver</button><div id="pmwhop"><p class="pmcarga">Cargando el pago seguro…</p></div><a class="pmotra" href="' + enlace + '">¿No carga? Paga en la página de Whop</a>';
+    box.querySelector('.pmvolver').onclick = () => { caja.classList.remove('pagando'); box.remove(); };
+    const W = window.WhopElements({locale: 'es', appearance: {theme: 'light'}});
+    const c = W.checkout.create(Object.assign({plan, returnUrl: location.origin + location.pathname + '?compra=ok'}, correo ? {email: correo} : {}));
+    c.create('checkout', {
+      onReady: () => { const l = box.querySelector('.pmcarga'); if (l) l.remove(); try { window.clarity && clarity('event', 'Pago_adentro_listo'); } catch {} },
+      onComplete: r => { const pid = (r && (r.paymentId || r.payment_id || r.id)) || 'emb' + Date.now(); cierraPaso(); compraOk(String(pid)); }
+    }).mount('#pmwhop');
+    caja.scrollTop = 0;
+    return true;
+  } catch (err) { caja.classList.remove('pagando'); return false; }
+};
 
 // Paso previo al pago: resumen + garantía + WhatsApp. Y si vuelve del pago sin comprar, otra vez con mensaje de ayuda.
 // Correo (obligatorio) y WhatsApp (opcional) antes de Whop: se guardan en la hoja «Henko · Interesados LT27» (Apps Script).
@@ -1220,7 +1245,7 @@ const abrePaso = regreso => {
   $('pms').textContent = regreso ? 'Escríbele a Seba por WhatsApp y te responde, o retoma el pago cuando quieras.' : 'Revisa antes de pasar al pago seguro.';
   const c = document.querySelector('[data-mxcuotas]'); if (c) c.textContent = 'o 3 meses de $175 · OXXO · SPEI';
   precarga();
-  pinta(); pm.hidden = false; document.body.style.overflow = 'hidden';
+  pinta(); pm.hidden = false; document.body.style.overflow = 'hidden'; cargaWhop();
   try { window.fbq && fbq('trackCustom', regreso ? 'Regreso_sin_compra' : 'Paso_previo', {variante: window.HENKO_VAR}); } catch {}
   try { window.clarity && clarity('event', (regreso ? 'Regreso_sin_compra_' : 'Paso_previo_') + window.HENKO_VAR); } catch {}
 };
@@ -1250,10 +1275,12 @@ const CALENDLY_LLAMADA = '';
   document.body.append(d);
 })();
 // compra: Whop vuelve a esta misma página con ?compra=ok (configurar en Whop: redirección tras el pago)
-(() => {
+const compraOk = (pidDado) => {
   const q = new URLSearchParams(location.search);
-  const pid = q.get('payment_id') || q.get('receipt_id') || q.get('pay_id') || '';
-  if (!(q.get('compra') === 'ok' || pid)) return;
+  const st = q.get('status');
+  if (st === 'failed' || st === 'canceled') return;
+  const pid = pidDado || q.get('payment_id') || q.get('receipt_id') || q.get('pay_id') || q.get('payment') || '';
+  if (!(pidDado || q.get('compra') === 'ok' || pid)) return;
   const k = 'henko_compra_' + (pid || 'ok');
   if (localStorage.getItem(k)) return;
   localStorage.setItem(k, '1');
@@ -1262,7 +1289,8 @@ const CALENDLY_LLAMADA = '';
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px';
   d.innerHTML = '<div style="background:#fff;color:#111;max-width:420px;border-radius:16px;padding:28px;text-align:center;font:16px/1.5 system-ui"><div style="font-size:40px">✅</div><h2 style="margin:8px 0">¡Listo, ya estás adentro!</h2><p>Revisa tu correo: ahí te llega el acceso a tu equipo de agentes y la fecha de la llamada grupal. El agente instalador deja todo listo en minutos.</p>' + (CHECKOUT_LLAMADA ? '<hr style="margin:18px 0;border:0;border-top:1px solid #ddd"><p style="font-weight:700;margin:0 0 6px">¿Quieres salir hoy con tus 3 primeros clientes funcionando?</p><p style="margin:0 0 14px;font-size:14px">Lo configuramos juntos en una llamada 1-1 de una hora: cargamos el contexto de cada cliente y salen los primeros guiones y el calendario del mes. Hay 10 cupos.</p><a href="' + CHECKOUT_LLAMADA + '" style="display:block;background:#51CA3B;color:#08140a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none">Quiero mi llamada 1-1 · USD 47</a><a href="#" onclick="this.closest(\'div[style*=fixed]\').remove();return false" style="display:block;margin-top:10px;color:#666;font-size:13px">No, gracias</a>' : '') + '</div>';
   document.body.append(d);
-})();
+};
+compraOk();
 // contador
 const reloj = [...$('reloj').querySelectorAll('b')], dos = n => String(n).padStart(2, '0');
 const tic = () => {
