@@ -738,9 +738,9 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:27,currency:'U
     <div class="precio"><div class="l">Pago único<br>sin suscripción</div><div class="r"><b data-total-big>USD 27</b><small data-mxcuotas></small></div></div>
     <div class="gar"><span>🛡️</span><span><b>Garantía doble:</b> 7 días sin preguntas, y si en 30 días no tienes 30 reels listos para un cliente, te devolvemos el dinero.</span></div>
     <form class="pmf" id="pmf" novalidate>
-      <label for="pmcorreo">¿A qué correo te mandamos el acceso?</label>
+      <label for="pmcorreo">¿A qué correo te mandamos el acceso? <small>(opcional, también lo pide el pago)</small></label>
       <div class="dos">
-        <input id="pmcorreo" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required aria-describedby="pmerr">
+        <input id="pmcorreo" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" aria-describedby="pmerr">
         <input id="pmtel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="WhatsApp (opc.)" data-ph-foco="+52 984 123 4567" aria-label="WhatsApp (opcional), con código de país: +52…" title="WhatsApp con código de país, por ejemplo +52 984…">
       </div>
       <p class="err" id="pmerr" hidden>Escribe un correo válido: ahí te llega el acceso.</p>
@@ -1169,7 +1169,7 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
   a.href = CHECKOUT;
   a.addEventListener('click', e => {
     if (conPack() && !CHECKOUT_PACK) { e.preventDefault(); a.querySelector('.sub, .t')?.replaceChildren('Falta crear el pago de USD 37 en Whop'); return; }
-    if (!a.hasAttribute('data-directo')) { e.preventDefault(); abrePaso(false); return; }
+    if (!a.hasAttribute('data-directo')) { e.preventDefault(); abrePaso(false); alPago(); return; }
     const correo = a.id === 'pmir' ? dejaCorreo() : '';
     if (correo === null) { e.preventDefault(); return; }
     a.href = (conPack() ? CHECKOUT_PACK : CHECKOUT) + (correo ? '?email=' + encodeURIComponent(correo) : '');
@@ -1182,6 +1182,9 @@ for (const a of document.querySelectorAll('[data-checkout]')) {
 // Pago dentro de la landing con Whop Elements (24 dic): el pago se completa sin salir de la página.
 // Si el script de Whop no cargó, sigue el enlace normal a whop.com.
 const cargaWhop = () => { if (window.WhopElements || document.getElementById('whopjs')) return; const sc = document.createElement('script'); sc.id = 'whopjs'; sc.src = 'https://cdn.whop.com/elements/amber/elements.js'; sc.async = true; sc.setAttribute('data-whop-elements', ''); document.head.append(sc); };
+// 24 dic: «Lo quiero» abre el pago directo (sin pedir correo antes; Whop lo pide adentro). Si Whop no cargó en 4 s, sigue a whop.com.
+const alPago = () => { const go = () => $('pmir').click(); if (window.WhopElements) return go(); const t0 = Date.now(), iv = setInterval(() => { if (window.WhopElements || Date.now() - t0 > 4000) { clearInterval(iv); go(); } }, 100); };
+setTimeout(cargaWhop, 2500);
 const pagoAdentro = (url, correo, enlace) => {
   const plan = (url.match(/plan_[A-Za-z0-9]+/) || [])[0];
   if (!plan || !window.WhopElements) return false;
@@ -1216,6 +1219,7 @@ pmTel.addEventListener('blur', () => { pmTel.placeholder = pmTel.dataset.ph || '
 $('pmf').addEventListener('submit', e => { e.preventDefault(); pmir.click(); });
 const dejaCorreo = () => {
   const correo = pmCorreo.value.trim().toLowerCase(), tel = pmTel.value.trim(), dig = tel.replace(/\D/g, '');
+  if (!correo) { marca(false); return ''; }
   if (!correoOk(correo)) { marca(true); pmCorreo.focus(); return null; }
   marca(false);
   const v = window.HENKO_VAR, q = new URLSearchParams(location.search);
