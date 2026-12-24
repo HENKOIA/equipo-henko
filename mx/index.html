@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
+<script>if(matchMedia('(pointer:coarse)').matches||/FBAN|FBAV|Instagram/.test(navigator.userAgent))document.documentElement.classList.add('lite')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu equipo de agentes · Henko IA</title>
@@ -452,7 +453,13 @@ body.vio main>section:not(.hero){animation:none}
 header.top{background:linear-gradient(180deg,#070b10d9,#070b10b3);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid #ffffff0f}
 .hk-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#4cd13700,#4cd137,#b9ffad);box-shadow:0 0 12px #4cd137aa;pointer-events:none}
 
+/* 24 dic: modo liviano en celular y dentro de Facebook/Instagram (la página tardaba 2,3 s en responder a cada toque) */
+.lite .hk-aurora,.lite .hk-beam{display:none!important}
+.lite .fx>i,.lite .fx::before,.lite .btn::before,.lite .pm .ir::before,.lite .hk-ring,.lite .hk-fill,.lite .hero .tag::before,.lite .vplay i::after{animation:none!important}
+.lite .fx>i{display:none}.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* ---------- HERO: profundidad ---------- */
+.hero .prueba{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}.hero .prueba span{white-space:nowrap}
+@media(max-width:600px){.hero .head p#hsub{font-size:16px;margin-top:10px}.hero .prueba{font-size:12.5px;margin-top:10px}.hero h1.largo{font-size:30px}}
 .hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:44px 44px;background-position:center -1px;
@@ -752,6 +759,8 @@ fbq('track','ViewContent',{content_name:'Equipo de agentes',value:497,currency:'
   </div>
 </div>
 <script>
+document.addEventListener('DOMContentLoaded', () => { const f = document.querySelector('iframe[data-src]'); if (!f) return; const go = () => { if (!f.src) f.src = f.dataset.src; };
+  if (!('IntersectionObserver' in window)) return go(); const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { go(); io.disconnect(); } }, {rootMargin: '900px 0px'}); io.observe(f); });
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxpsx99y2j");
@@ -770,7 +779,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     <span class="tag" id="htag">Para agencias y freelancers que ya tienen al menos un cliente</span>
     <h1 id="h1" style="text-wrap:balance">Atiende a todos tus clientes <span style="color:var(--g)">sin contratar a&nbsp;nadie</span></h1>
     <p id="hsub">Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.</p>
-    <p class="prueba">Más de 200 empresas en Latinoamérica trabajan con Henko · 30 reels en 30 días o te regresamos tu dinero</p>
+    <p class="prueba"><span>⭐ +200 empresas en Latinoamérica usan Henko</span><span>🛡️ 30 reels en 30 días o te regresamos tu dinero</span></p>
 <script>
 /* Test de promesa (23 dic). A = original · B = escena del lunes · C = agencia de 10 personas, sin video y con banner de los 8 agentes. Fijo por visitante. */
 (function(){
@@ -780,9 +789,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   try{ localStorage.setItem('henko_var',v); }catch(e){}
   window.HENKO_VAR=v; document.documentElement.setAttribute('data-var',v);
   var G='<span style="color:var(--g)">', T={
-    a:['Para agencias y freelancers de contenido','Atiende a todos tus clientes '+G+'sin contratar a&nbsp;nadie</span>','Tus agentes escriben, graban con tu clon, editan, publican y lanzan las campañas de cada cliente. Tú solo apruebas.'],
-    b:['Para agencias y freelancers que ya tienen al menos un cliente','Abre tu Claude el lunes y encuentra los reels de todos tus clientes listos '+G+'y tus anuncios consiguiendo los&nbsp;próximos</span>','Un agente arma tus creativos, otro lanza tus anuncios para atraer clientes y el resto les entrega el servicio. Sin saber editar, sin saber de campañas y sin contratar a nadie.'],
-    c:['Para agencias y freelancers que ya tienen al menos un cliente','Factura como una agencia de 10 personas '+G+'trabajando&nbsp;solo</span>','Un agente arma tus creativos, otro lanza tus anuncios para atraer clientes y el resto les entrega el servicio. Sin saber editar, sin saber de campañas y sin contratar a nadie.']
+    a:['Para agencias y freelancers de contenido','Atiende a todos tus clientes '+G+'sin contratar a&nbsp;nadie</span>','Guion, clon, edición, publicación y campañas de cada cliente. Tú solo apruebas.'],
+    b:['Para agencias y freelancers con al menos un cliente','Abre tu Claude el lunes y encuentra los reels de todos tus clientes listos '+G+'y tus anuncios consiguiendo los&nbsp;próximos</span>','Tus agentes crean y publican el contenido de cada cliente y lanzan los anuncios que te traen los próximos. Tú solo apruebas.'],
+    c:['Para agencias y freelancers con al menos un cliente','Factura como una agencia de 10 personas '+G+'trabajando&nbsp;solo</span>','Tus agentes crean y publican el contenido de cada cliente y lanzan los anuncios que te traen los próximos. Tú solo apruebas.']
   }[v];
   document.getElementById('htag').textContent=T[0]; document.getElementById('h1').innerHTML=T[1]; document.getElementById('hsub').textContent=T[2];
   if(v==='b') document.getElementById('h1').classList.add('largo');
@@ -799,7 +808,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     <a class="btn big bn-cta" href="#" data-checkout><span class="t">Quiero mi equipo de agentes</span><span class="sub"><span data-total>$497 MXN</span> · pago único · garantía de 7 días</span></a>
   </div>
   <div id="video" class="vbox">
-    <div class="marco"><video id="vsl" src="/media/vsl.mp4" poster="/media/vsl.jpg" playsinline muted preload="auto"></video>
+    <div class="marco"><video id="vsl" src="/media/vsl.mp4" poster="/media/vsl.jpg" playsinline muted autoplay preload="metadata"></video>
       <button class="vsnd" id="vsnd" type="button" hidden><b>🔊</b> Toca para activar el sonido</button>
       <button class="vplay" id="vplay" type="button" aria-label="Reproducir el video"><i></i><span id="vtxt">Ver el video con sonido</span></button></div>
     <ul class="flujo"><li><span>✍️</span>Guion</li><li><span>🧑</span>Clon</li><li><span>✂️</span>Edición</li><li><span>📤</span>Publicación automática</li><li><span>📣</span>Campañas de Meta</li></ul>
@@ -865,7 +874,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <section id="panel" class="pegado"><div class="wrap">
   <h2>Este es el panel que te llevas, funcionando</h2>
   <div class="panelbox">
-    <iframe src="/panel/index.html" title="Panel en vivo del equipo de agentes" loading="eager" allow="fullscreen"></iframe>
+    <iframe data-src="/panel/index.html" title="Panel en vivo del equipo de agentes" loading="lazy" allow="fullscreen"></iframe>
     <div class="panelhint">Toca un robot · aprueba una pieza</div>
   </div>
   <p class="puente">¿Y cómo sale cada reel? Tú intervienes dos veces.</p>
@@ -1156,9 +1165,14 @@ const pack = $('pack'), conPack = () => pack.checked && Date.now() < CIERRE;
 // México: Whop cobra en pesos (1 USD ≈ 20,48 MXN al 23 dic). Mostrar los pesos antes para que el checkout no sorprenda.
 const MX = true || /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
 const MXN = {27: {total: '553', cuota: '195'}, 37: {total: '758', cuota: '267'}};
+// 24 dic: precio aproximado en la moneda del visitante (por zona horaria). Cambio del 24 dic + 2,5 %, parecido a lo que cobra Whop.
+const LOC = (() => { const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const T = [[/^America\/Bogota$/, 3480, 1000, n => `${n.toLocaleString('es-CO')} COP`], [/^America\/Lima$/, 3.488, 1, n => `S/ ${n}`], [/^America\/(Santiago|Punta_Arenas)$/, 1017.7, 100, n => `${n.toLocaleString('es-CL')} CLP`], [/^America\/Argentina\//, 1629, 100, n => `${n.toLocaleString('es-AR')} ARS`], [/^America\/Montevideo$/, 41.45, 10, n => `${n.toLocaleString('es-UY')} UYU`]];
+  const t = T.find(x => x[0].test(z)); return t ? usd => t[3](Math.round(usd * t[1] * 1.025 / t[2]) * t[2]) : null; })();
 const pinta = () => {
   const v = conPack() ? 37 : 27;
   document.querySelectorAll('[data-total]').forEach(e => e.textContent = '$497 MXN');
+  if (!MX && LOC) { document.querySelectorAll('[data-total]').forEach(e => e.textContent = `USD ${v} · ≈ ${LOC(v)}`); const m = document.querySelector('[data-mx]'); if (m) { m.hidden = false; m.textContent = `≈ ${LOC(v)} · el pago se hace en tu moneda`; } const c = document.querySelector('[data-mxcuotas]'); if (c) c.textContent = `≈ ${LOC(v)}`; }
   document.querySelectorAll('[data-total-big]').forEach(e => e.innerHTML = '<s class="tach">$997</s> $497 MXN');
   const mx = document.querySelector('[data-mx]');
   if (mx && MX) { mx.hidden = false; mx.textContent = 'o 3 meses de $175 con tarjeta · también en OXXO o por SPEI'; }
@@ -1349,11 +1363,13 @@ const conSonido = () => { // primer toque: arranca de cero con sonido
   sn.hidden = true; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); ev('VSL_Sonido');
 };
 sn.addEventListener('click', conSonido);
-bp.addEventListener('click', () => { if (v.muted && !v.paused) return conSonido(); v.paused ? v.play().catch(() => {}) : v.pause(); });
+bp.addEventListener('click', () => { if (v.muted) return conSonido(); if (v.paused) v.play().catch(() => {}); else { v.pause(); document.body.dataset.vpausa = '1'; } });
 // arranca solo, sin sonido (subtítulos quemados); si el navegador lo bloquea queda el botón de play
 v.muted = true;
 if (window.HENKO_VAR === 'c') { v.removeAttribute('src'); v.preload = 'none'; } else
-v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { v.muted = false; bp.hidden = false; });
+v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay'); }).catch(() => { bp.hidden = false;
+  const re = () => { if (!v.paused || !v.muted || document.hidden || document.body.dataset.vpausa) return; v.play().then(() => { sn.hidden = false; ev('VSL_Autoplay', {reintento: true}); ['touchstart', 'scroll'].forEach(t => removeEventListener(t, re)); }).catch(() => {}); };
+  document.addEventListener('visibilitychange', re); ['touchstart', 'scroll'].forEach(t => addEventListener(t, re, {passive: true})); });
 // si en 75 s con la pestaña visible no llegó, se abre igual (sin saltar)
 let enPag = 0; const espera = setInterval(() => { if (document.body.classList.contains('vio')) return clearInterval(espera); if (!document.hidden && ++enPag >= 75) { abre(false); try { window.fbq && fbq('trackCustom','Oferta_Abierta',{por:'tiempo'}); } catch {} clearInterval(espera); } }, 1000);
 v.addEventListener('play', () => { bp.classList.add('anda'); bp.setAttribute('aria-label', 'Pausar el video'); });
