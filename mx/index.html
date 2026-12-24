@@ -341,7 +341,7 @@ footer{padding:30px 0 100px;color:#6e7884;font-size:13px;border-top:1px solid va
 .ad video{width:100%;height:100%;object-fit:cover;display:block}
 .ad .snd{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;border:1px solid #fff4;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer;min-height:36px}
 .ad figcaption{margin-top:12px;font-size:15px;color:var(--mut)}.ad figcaption b{display:block;font-family:"Space Grotesk";font-size:19px;color:var(--ink)}
-.ad .flecha{font-size:34px;color:var(--g);align-self:center}
+.ad .tag{position:absolute;left:10px;top:10px;z-index:2;background:#000b;color:#fff;border:1px solid #fff3;border-radius:99px;padding:5px 11px;font:700 12px Inter;letter-spacing:.02em}.ad .cl.d .tag{background:var(--g);color:#06210a;border-color:transparent}.ad .flecha{font-size:34px;color:var(--g);align-self:center}
 @media(max-width:620px){.ad{grid-template-columns:1fr 1fr;gap:12px}.ad .flecha{display:none}.ad figcaption{font-size:13px}.ad figcaption b{font-size:16px}}
 .lunes{max-width:680px;margin:26px auto 0;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
 .lunes .hd{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:14px}.lunes .hd i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
@@ -811,12 +811,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 </div></section>
 
 <section id="antes" class="primera"><div class="wrap c">
-  <h2>Así sale del clon. Así lo entregan los agentes</h2>
-  <p>El mismo video, antes y después. Nadie abrió un editor.</p>
+  <h2>Tu clon graba. Los agentes lo dejan listo para publicar</h2>
+  <p><b>¿Qué es un clon?</b> Una copia tuya hecha con inteligencia artificial: tu cara y tu voz grabando los videos por ti, sin que prendas la cámara. Solo hace falta grabarte una vez unos 2 minutos hablando a cámara, y en la llamada de instalación lo armamos juntos. Lo que sale del clon es un video crudo: los agentes lo editan solos.</p>
   <div class="ad">
-    <figure><div class="cl"><video src="/media/antes.mp4" poster="/media/antes.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button">🔇 Sonido</button></div><figcaption><b>Antes</b>El clon tal como sale de HeyGen</figcaption></figure>
+    <figure><div class="cl"><span class="tag">Crudo</span><video src="/media/antes.mp4" poster="/media/antes.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button">🔇 Sonido</button></div><figcaption><b>1 · Lo que graba tu clon</b>Video crudo, sin editar</figcaption></figure>
     <div class="flecha" aria-hidden="true">→</div>
-    <figure><div class="cl d"><video src="/media/despues.mp4" poster="/media/despues.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button">🔇 Sonido</button></div><figcaption><b>Después</b>Con guion, cortes, gráficos, subtítulos y música</figcaption></figure>
+    <figure><div class="cl d"><span class="tag">Listo para publicar</span><video src="/media/despues.mp4" poster="/media/despues.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="snd" type="button">🔇 Sonido</button></div><figcaption><b>2 · Lo que entregan los agentes</b>Con cortes, gráficos, subtítulos y música</figcaption></figure>
   </div>
 </div></section>
 <section id="filtro"><div class="wrap">
