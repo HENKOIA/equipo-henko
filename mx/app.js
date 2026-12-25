@@ -1,6 +1,14 @@
 {const $=(s,p=document)=>[...p.querySelectorAll(s)],q=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* videos: solo corren los que se ven */
-const vio=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;if(x.isIntersecting&&!q)v.play().catch(()=>{});else v.pause()}),{rootMargin:'80px'});$('video').forEach(v=>{v.muted=true;vio.observe(v)});
+const red=navigator.connection||{},lento=red.saveData||/2g|3g/.test(red.effectiveType||'');
+const vio=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;v.dataset.ve=x.isIntersecting?'1':'';if(x.isIntersecting&&!q&&!lento&&!window.HENKO_PAGO)v.play().catch(()=>{});else v.pause()}),{rootMargin:'80px'});
+const arranca=()=>$('video').forEach(v=>{v.muted=true;vio.observe(v)});document.readyState==='complete'?arranca():addEventListener('load',arranca);
+/* la oficina 3D pesa: se pide solo al llegar a ella */
+const fo=$('iframe[data-src]')[0],pideOf=()=>{if(!fo.getAttribute('src')){fo.onload=()=>fo.dataset.ok=1;fo.src=fo.dataset.src}};let cercaOf=false;
+new IntersectionObserver(e=>{cercaOf=e[0].isIntersecting;if(cercaOf&&!window.HENKO_PAGO)pideOf()},{rootMargin:'350px'}).observe(fo);
+/* con el pago abierto, toda la conexión es para el pago */
+addEventListener('henko-pago',e=>{window.HENKO_PAGO=e.detail;if(e.detail){$('video').forEach(v=>{v.pause();if(v.networkState===2&&v.readyState<4){v.dataset.s=v.getAttribute('src');v.removeAttribute('src');v.load()}});if(fo.getAttribute('src')&&!fo.dataset.ok)fo.removeAttribute('src')}
+else{$('video').forEach(v=>{if(v.dataset.s){v.src=v.dataset.s;delete v.dataset.s}if(v.dataset.ve&&!q&&!lento)v.play().catch(()=>{})});if(cercaOf)pideOf()}});
 /* entradas */
 $('.mk,.fila').forEach(m=>$('p,li,img',m).forEach((x,i)=>x.style.setProperty('--i',i)));
 const ent=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ve');ent.unobserve(x.target)}}),{threshold:.01,rootMargin:'0px 0px -70px 0px'});$('.mk').forEach(x=>ent.observe(x));

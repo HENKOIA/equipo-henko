@@ -20,7 +20,7 @@ const so=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;s
 Object.keys(nom).forEach(i=>$(i)&&so.observe($(i)));
 
 /* Whop se carga al acercarse al precio */
-const carga=()=>{if(window.WhopElements||$('whopjs'))return;const s=document.createElement('script');s.id='whopjs';s.src='https://cdn.whop.com/elements/amber/elements.js';s.async=true;s.setAttribute('data-whop-elements','');document.head.append(s)};
+const carga=()=>{if(window.WhopElements||$('whopjs'))return;const s=document.createElement('script');s.id='whopjs';s.src='https://cdn.whop.com/elements/amber/elements.js';s.async=true;s.setAttribute('data-whop-elements','');s.onerror=()=>{s.remove();setTimeout(carga,1500)};document.head.append(s)};
 const co=new IntersectionObserver(e=>{if(e[0].isIntersecting){carga();co.disconnect()}},{rootMargin:'1400px'});co.observe($('comprar'));
 
 /* correo antes del pago: va a la hoja «Henko · Interesados LT27» y llega ya escrito a Whop */
@@ -40,20 +40,20 @@ const guarda=()=>{let ya='';try{ya=sessionStorage.getItem('henko_lead')||'';loca
 const pm=$('pm'),caja=$('pmwhop'),est=$('pmest');let montado=false,intento=0,previo=null,inicio=false;
 const listo=()=>{est.hidden=true;cl('event','Pago_adentro_listo');px('trackCustom','Pago_Visible')};
 const falla=()=>{est.hidden=false;est.innerHTML='El pago no cargó aquí. <a href="'+ENLACE+'">Ábrelo en la página segura de Whop</a>';cl('event','Pago_no_cargo')};
+const espera=()=>{est.hidden=false;est.innerHTML='Tu conexión está lenta, el pago sigue cargando… <a href="'+ENLACE+'">Ábrelo en la página segura de Whop</a>';cl('event','Pago_lento')};
 const empieza=()=>{if(inicio)return;inicio=true;px('track','InitiateCheckout',{content_name:'Equipo de agentes',value:497,currency:'MXN'});cl('event','Pago_iniciado');cl('upgrade','pago')};
-const monta=()=>{if(montado)return;const n=++intento,t0=Date.now();carga();
- const iv=setInterval(()=>{if(n!==intento)return clearInterval(iv);
-  if(window.WhopElements){clearInterval(iv);try{
+const monta=()=>{if(montado||intento)return;intento=1;const t0=Date.now();let ok=false,lenta=false;carga();
+ const av=setInterval(()=>{const s=Date.now()-t0;if(ok)return clearInterval(av);if(s>10000&&!lenta){lenta=true;espera()}if(s>60000){clearInterval(av);falla()}},500);
+ const iv=setInterval(()=>{if(!window.WhopElements)return;clearInterval(iv);try{
     const c=WhopElements({locale:'es',appearance:{theme:'light'}}).checkout.create({plan:PLAN,returnUrl:location.origin+location.pathname+'?compra=ok'});
-    let ok=false;setTimeout(()=>{if(!ok&&!pm.hidden)falla()},15000);
     c.create('checkout',{buyerEmail:correo,onReady:()=>{ok=true;montado=true;listo()},onComplete:r=>{const id=r&&(r.paymentId||r.payment_id||r.id)||'emb'+Date.now();cierra();compra(String(id))}}).mount('#pmwhop');
-   }catch(_){falla()}}
-  else if(Date.now()-t0>9000){clearInterval(iv);falla()}},100)};
+   }catch(_){ok=true;falla()}},100)};
+const avisa=v=>dispatchEvent(new CustomEvent('henko-pago',{detail:v}));
 /* el formulario vive en un iframe: tocarlo le quita el foco a la página */
 addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(!pm.hidden&&a&&a.tagName==='IFRAME'&&caja.contains(a))empieza()},0));
-const abre=e=>{e&&e.preventDefault();previo=document.activeElement;pm.hidden=false;document.documentElement.style.overflow='hidden';$('pmx').focus({preventScroll:true});cl('event','Abrio_pago');px('trackCustom','Abrio_Pago');carga();if(!correo&&matchMedia('(hover:hover)').matches)pc.focus({preventScroll:true})};
+const abre=e=>{e&&e.preventDefault();previo=document.activeElement;pm.hidden=false;document.documentElement.style.overflow='hidden';$('pmx').focus({preventScroll:true});cl('event','Abrio_pago');px('trackCustom','Abrio_Pago');avisa(true);carga();if(!correo&&matchMedia('(hover:hover)').matches)pc.focus({preventScroll:true})};
 pf.addEventListener('submit',e=>{e.preventDefault();const v=pc.value.trim().toLowerCase();if(!vale(v)){mal(true);pc.focus();return}mal(false);correo=v;guarda();pf.hidden=true;pp.hidden=false;est.tabIndex=-1;est.focus({preventScroll:true});monta()});
-const cierra=()=>{if(pm.hidden)return;pm.hidden=true;document.documentElement.style.overflow='';cl('event','Cerro_pago');previo&&previo.focus({preventScroll:true})};
+const cierra=()=>{if(pm.hidden)return;pm.hidden=true;document.documentElement.style.overflow='';avisa(false);cl('event','Cerro_pago');previo&&previo.focus({preventScroll:true})};
 document.querySelectorAll('[data-pagar]').forEach(b=>{b.href=ENLACE;b.addEventListener('click',abre)});
 $('pmx').onclick=cierra;pm.addEventListener('click',e=>{if(e.target===pm)cierra()});
 addEventListener('keydown',e=>{if(pm.hidden)return;if(e.key==='Escape')cierra();if(e.key==='Tab'){const f=[...pm.querySelectorAll('button,summary,a[href],iframe,input')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
